@@ -6,9 +6,9 @@ exl-id: da46f186-3ff3-422a-af49-31c7405fd584
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: b05fc0d33acf0b594a64f3ad4aa9a5c8e570ab30
+source-git-commit: ef9a0b2025b894d8bf1211ab868d6a8e21426570
 workflow-type: tm+mt
-source-wordcount: '4748'
+source-wordcount: '4825'
 ht-degree: 2%
 ---
 
@@ -88,6 +88,12 @@ Adobe Learning ManagerがAdobe Experience Manager Assetsと統合され、作成
 ### インストラクターの承認または自動補完
 
 作成者は、ファイル提出でインストラクターの承認が必要か、提出が自動的に完了するかを選択できるようになりました。 この設定は、評価プランから独立しています。
+
+## NRPSのLTIサポート
+
+Adobe Learning Managerでは、Learning Toolsの相互運用性にあるオプションの名前と役割のプロビジョニングサービスのエンドポイントを使用して、カスタム学習者属性を読み取るようになりました。 また、起動リクエストからも読み取られます。 国や都市などの属性は、グループ化可能なプロファイルフィールドに保存されます。 起動パラメーターは、Adobe Learning Managerで認識されるように必須のプレフィックスが必要です。 Moodleなどの一部の学習システムは、このエンドポイントをサポートしていません。 詳しくは、統合に関するドキュメントを参照してください。
+
+[詳細情報](/help/migrated/integration-admin/feature-summary/lti-support-for-nrps.md)
 
 ## Learner Assistant用モデルコンテキストプロトコルサーバー
 
@@ -305,7 +311,6 @@ Learning Managerでは、ユーザーがログインしなくても学習コン�
 
 管理者は、パブリックアカデミーに表示される特定のカタログを選択できるようになりました。 それらのカタログのみが、匿名の訪問者によって参照され、検索エンジンやAIアシスタントによってインデックス付けされるため、テストコースや内部コンテンツは非公開になります。
  
-
 ### 検索エンジンとAIアシスタント（ベータ版）で検索
 
 Adobe Learning Managerでは、Googleなどの検索エンジンや、ChatGPT、Claude、GeminiなどのAIアシスタントにより、パブリックアカデミーを見つけやすくなりました。 その後、自分のアカデミーに帰属する、コースが検索結果やAIが生成した回答に表示されるようになります。
