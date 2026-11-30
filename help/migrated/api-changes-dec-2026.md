@@ -3,9 +3,9 @@ description: 掲示板サブスクリプション設定と購読者APIを使用�
 jcr-language: en_us
 title: 2026年11月のAPIの変更
 exl-id: 9b2d3856-810c-4352-bf18-667f698d4d70
-source-git-commit: 4234f3cc3b9d77a7f9d197d2df2160ec62edd6d6
+source-git-commit: 030a9e5a75f26d10140d086ec7f00c293fe68641
 workflow-type: tm+mt
-source-wordcount: '5724'
+source-wordcount: '9743'
 ht-degree: 4%
 ---
 
@@ -2067,4 +2067,641 @@ curl -X POST 'https://learningmanagerstage1.adobe.com/ctr/xtsas/<connectionId>/e
 5. `val`を`true`または`false`に設定して`POST /ctr/xtsas/{connectionId}/enable`を呼び出し、接続を有効または無効にします。 次に`GET /ctr/xtsas`を呼び出し、`enabled`フラグを確認して状態を確認します。
 6. 資格情報を後で変更するには、接続IDを使用して手順2と3を繰り返します。
 
+## 公開カタログ検索APIリファレンス
 
+公開カタログ検索APIを使用して、Adobe Learning Managerの公開カタログで公開した学習目標を検索、一覧表示、フィルタリングします。 カスタムまたはヘッドレスフロントエンドからAPIを呼び出して、ログインしていないビジター用のカタログページ、検索ボックス、フィルター、コースの利用可能性に関する表示を作成します。
+
+このAPIは、公開カタログを通じて利用可能な学習オブジェクトのみを返します。
+
+### 始める前に
+
+1. 管理者が公開カタログを有効にして、表示するカタログを選択します。
+2. **SearchサービスURL**&#x200B;を&#x200B;**設定** > **パブリックカタログ** > **データ配信**&#x200B;からコピーします。 これには、環境、アカウントID、UUIDが含まれます。
+3. フロントエンドのドメインを&#x200B;**一覧表示されたドメインを許可**&#x200B;に追加します。 これは、独自のカスタムまたはヘッドレスフロントエンドを介してコンテンツを配信する場合に必要です。
+
+#### ベースURLとエンドポイント
+
+各エンドポイントでは、次のベースURLを使用します。 [**SearchサービスURL**]フィールドからコピーします。 手で作るな。
+
+[https://{host}/almsearch/api/v1/{env}/{accountId}/{uuid}](https://{host}/almsearch/api/v1/{env}/{accountId}/{uuid})
+
+| **パスパラメーター** | **タイプ** | **説明** |
+|----|----|----|
+| env | string | 環境セグメント（stage1など）。 |
+| accountId | string | 文字列として書き込まれる64ビット整数のAdobe Learning ManagerアカウントID。 |
+| uuid | string | アカウントへのリクエストを承認する識別子。 |
+
+パスでは大文字と小文字が区別されます。 例えば、searchfiltersは小文字です。
+
+| **メソッド** | **パス** | **目的** |
+|----|----|----|
+| POST | /search | 学習目標を検索またはリスト表示する。 |
+| GET | /filterableData | アカウントで使用可能なフィルター値を取得します。 |
+| GET | /learningObjectIds | パブリックラーニングオブジェクトのIDをリストします。 |
+| GET | /loSummary | コースのインスタンスの席とキャンセル待ちのデータを取得します。 |
+| POST | /categories | カタログ、レコメンデーションの役割、レコメンデーション製品を取得します。 |
+| POST | /searchfilters | 訪問者のタイプに応じて、カタログ、スキル、タグの名前を提案します。 |
+
+成功した応答はすべてHTTP 200を使用します。 すべてのフィールドがオプションである場合でも、POSTリクエストにはJSON本文が必要です。 本文を送信せずに{}を送信します。 GET要求に本文がありません。
+
+### Authorization
+
+APIはベアラートークンを使用しません。 URLのアカウントIDとUUIDは、各リクエストを承認します。 UUIDがアカウントの設定と一致しない場合、ほとんどのエンドポイントはHTTP 401を返します。
+
+UUIDをシークレットとして扱う：
+
+* 公開リポジトリにURLをコミットしないでください。
+* ログと共有例からUUIDを削除します。
+* ブラウザーコードからAPIを呼び出すと、ページを表示するすべてのユーザーにURLが表示されます。 URLを非公開にする必要がある場合は、サーバーからAPIを呼び出します。
+
+APIはレート制限レスポンスを定義しません。 デプロイメントには、許可されたドメインなど、追加のアクセスコントロールを適用できます。
+
+### 要求と応答の規則
+
+| **会議** | **詳細** |
+|----|----|
+| リクエストヘッダー | Content-Typeを送信：POSTリクエストでのapplication/json。 Send Accept：すべてのリクエストに対するapplication/json。 |
+| 応答のエンコード | JSON、UTF-8。 |
+| ID | IDは文字列です。 |
+| 配列 | セットは、明確な値の配列として、保証された順序で返されます。 |
+| Null値 | ほとんどのレスポンスでは、値を持たないプロパティは省略されます。 通常、空の配列やオブジェクトは省略されません。 |
+| 不明な要求フィールド | 不明な最上位レベルのフィールドは無視されます。 filters.term、filters.terms、およびfilters.range内の不明なキーはエラーを返します。 |
+| 例 | このリファレンスの例では、合成データを使用しています。 |
+
+すべての学習目標にすべてのフィールドが含まれているわけではありません。 例のフィールドは、すべての応答に含まれることを保証するものではありません。
+
+### APIから返される学習目標
+
+`Search`、`learningObjectIds`、および`categories`の推奨データは、次のすべてに該当する場合にのみ学習目標を返します。
+
+* これは、コース、学習パス、資格認定、作業計画書です。
+* 公開され、登録が可能です。それ以外の場合はアクティブです。
+* これは、有効で公開されているカタログに属しています。 デフォルトのカタログが有効で公開されている場合、アカウント内のすべての学習目標がこの条件を満たします。
+* アカウントの&#x200B;**公開カタログ**&#x200B;から利用できます。
+
+回答は、内部値を公開値に移動します。 学習パスはlearningProgramとして表示され、条件を満たすすべての状態は&#x200B;**公開済み**&#x200B;として表示されます。
+
+その他のエンドポイントでは、様々なスコープが使用され、それらのセクションでスコープについて説明します。
+
+### POST /検索
+
+公開学習目標を検索します。 queryがnull、省略、または空の場合、エンドポイントには代わりに学習オブジェクトがリストされます。
+
+```
+POST {baseUrl}/search?page=0&size=10\
+Content-Type: application/json
+```
+
+#### クエリパラメーター
+
+| **名前** | **タイプ** | **既定** | **説明** |
+|----|----|----|----|
+| ページ | integer | 0 | ゼロベースのページ番号。 オフセットはページ*サイズです。 |
+| サイズ | integer | 10 | 1ページあたりの結果数。 最大値は1000です。 |
+
+このエンドポイントでは、オフセットページ割り付けを使用します。 バックエンドの結果ウィンドウの制限により、深いページが失敗する可能性があります。
+
+#### リクエストの本文
+
+| **フィールド** | **タイプ** | **必須** | **説明** |
+|----|----|----|----|
+| query | string | 不可 | 検索するテキスト。 空または省略した場合、エンドポイントには学習目標が一覧表示されます。 |
+| フィルター | オブジェクト | 不可 | 適用するフィルター。 フィルターを適用しない場合は{}を送信してください。 [フィルター](https://word-edit.officeapps.live.com/we/wordeditorframe.aspx?new=1&ui=en-US&rs=en-US&mscc=1&hid=70F851A2-90AA-0001-383D-04A932A38E59&wopisrc=https%3A%2F%2Fadobe.sharepoint.com%2Fsites%2FD-ALP%2F_vti_bin%2Fwopi.ashx%2Ffiles%2Fbdc33f847de7467794be30f88524d995&wdenableroaming=1&jsapi=1&jsapiver=inline&corrid=4f2836e3-4a21-a03e-e084-535bf4331d78&usid=4f2836e3-4a21-a03e-e084-535bf4331d78&newsession=1&sftc=1&uih=sharepointcom&uihit=docaspx-inline&muv=1&ats=PairwiseBroker&cac=1&sams=1&mtf=1&sfp=1&sdp=1&hch=1&hwfh=1&dchat=1&afdflight=63&sc=%7B%22pmo%22%3A%22https%3A%2F%2Fadobe.sharepoint.com%22%2C%22pmshare%22%3Atrue%7D&wdlcid=en-US&ctp=LeastProtected&rct=Normal&csiro=1&wdredirectionreason=Unified_SingleFlush&wdorigin=Other#filters)を参照してください。 |
+| sort | オブジェクト | 不可 | 並べ替え順序 [並べ替え](https://word-edit.officeapps.live.com/we/wordeditorframe.aspx?new=1&ui=en-US&rs=en-US&mscc=1&hid=70F851A2-90AA-0001-383D-04A932A38E59&wopisrc=https%3A%2F%2Fadobe.sharepoint.com%2Fsites%2FD-ALP%2F_vti_bin%2Fwopi.ashx%2Ffiles%2Fbdc33f847de7467794be30f88524d995&wdenableroaming=1&jsapi=1&jsapiver=inline&corrid=4f2836e3-4a21-a03e-e084-535bf4331d78&usid=4f2836e3-4a21-a03e-e084-535bf4331d78&newsession=1&sftc=1&uih=sharepointcom&uihit=docaspx-inline&muv=1&ats=PairwiseBroker&cac=1&sams=1&mtf=1&sfp=1&sdp=1&hch=1&hwfh=1&dchat=1&afdflight=63&sc=%7B%22pmo%22%3A%22https%3A%2F%2Fadobe.sharepoint.com%22%2C%22pmshare%22%3Atrue%7D&wdlcid=en-US&ctp=LeastProtected&rct=Normal&csiro=1&wdredirectionreason=Unified_SingleFlush&wdorigin=Other#sort)を参照してください。 |
+| lang | 文字列配列 | 不可 | 応答テキストの順序付けられたロケール設定。例： [&quot;en_US&quot;、&quot;fr_FR&quot;]。 |
+| queryMatchType | string | 不可 | phrase_prefixを、先行入力に適したフレーズの先頭に一致するように設定します。 その他の値、または値がない場合は、デフォルトの方針が使用されます。 |
+| includeOrQueryInSearch | ブール値 | 不可 | デフォルトはtrueです。 一部の単語と一致する結果も表示されるように、デフォルトの一致テキストを広げます。 リストモードやphrase_prefixには影響しません。 |
+
+**テキスト検索。** テキストクエリは、スキル名やカタログ名を含む、ローカライズされた名前と説明をロケール全体で検索します。 名前が説明一致よりも上位のランクと一致します。
+
+**ローカリゼーション。** langはレスポンス内のテキストの言語を選択します。 ローカライズされたフィールドの一致範囲は制限されません。 APIは、各環境設定の最初の2文字を順番に比較し、最初に使用可能な空ではない値に戻します。 ローカライズされたフィールドは空の文字列にすることができます。 概要と詳しい説明については、デフォルトのロケールはen_USです。
+
+#### 並べ替え
+
+| **フィールド** | **タイプ** | **説明** |
+|----|----|----|
+| 名前 | string | 並べ替えの基準にするフィールドです。 dateCreatedおよびpublishDateは、作成日および公開日のエイリアスとしてサポートされています。 |
+| 順位 | string | ascまたはdescでは、大文字と小文字は区別されません。 |
+
+ソートを省略した場合、テキスト検索は関連性の高い順に結果を返します。 文書化されたソートフィールドは、publishDateおよびdateCreatedのみです。 その他のフィールドは検証されません。サポートされていないフィールドや無効な順序があると、リクエストが失敗する可能性があります。
+
+#### フィルター
+
+すべてのフィルターキーは大文字と小文字が区別されます。
+
+| **フィールド** | **タイプ** | **組み合わせ** |
+|----|----|----|
+| 条件 | オブジェクト：フィルタキー→文字列の配列 | またはキー内。 キーをまたいで。 |
+| 期間 | オブジェクト：フィルタキー→文字列 | 単一値フィルター。 |
+| 範囲 | オブジェクト：フィルタキー→範囲オブジェクトの配列 | 同じキーの範囲間のOR。 キーをまたいで。 |
+
+**filters.termsキー**
+
+すべての値は、数値のIDとレベルを含む文字列の配列です。
+
+| **キー** | **値と動作** |
+|----|----|
+| loType | コース、学習プログラム、資格認定、作業計画書。 |
+| loId | 最大&#x200B;**25**&#x200B;個の入力されたID （例： course:101）。 ベアIDは受け入れられますが、複数の種類に一致させることができます。 不明なIDの場合、エラーは返されません。 彼らは何にも似合わない。 |
+| タグ | 正確なタグ文字列。 |
+| 作成者 | 作成者&#x200B;**ID**&#x200B;です。表示名ではありません。 |
+| deliveryType | 教室、バーチャルクラスルーム、ミックス済み、セルフペース、アクティビティ |
+| loSkillNames | 正確なスキル名。 |
+| loSkillLevels | スキルレベルID文字列。 |
+| catalogNames | カタログ名。 有効なカタログのみが一致します。 不明な名前は一致しません。 |
+| 都市 | 正確な都市名。 応答フィールドの名前は市区町村です。 |
+| 利用対象 | seatAvailable、waitlistAvailable。 複数の値がORと組み合わされています。 教室、バーチャルクラスルーム、およびミックス済みコースには、フラグの付いたインスタンスが必要です。 他の学習目標がこのフィルターに合格している。 |
+| recommendationRoleNames | 正確な推奨ロール名。 |
+| recommendationProductNames | 正確な推奨製品名： |
+| recommendationRoleLevels | 推奨ロールレベルの文字列。 |
+| recommendationProductLevels | 推奨製品レベル文字列。 |
+
+役割名と製品名、およびレベルは個別にフィルタリングされます。 名前とレベルに関するフィルタリングは、その名前にレベルが属することを意味するわけではありません。
+
+**filters.termキー**
+
+| **キー** | **値** | **動作** |
+|----|----|----|
+| enrollmentDeadlinePassed | 文字列&quot;true&quot;または&quot;false&quot; | 名前に反して「true」は、最新の登録期限を過ぎていない、または期限のない学習目標を保持します。 「false」の場合は何も制限されません。 JSONブール値ではなく、文字列を送信します。 |
+
+**filters.rangeキー**
+
+各rangeオブジェクトには、オプションの文字列フィールドgt、gte、lt、lteがあります。 これらは排他的で、下限と上限を含みます。
+
+| **キー** | **バインドされた形式** |
+|----|----|
+| duration | duration応答フィールドと同じ単位の数値文字列。 |
+| publishDate | 日付時刻文字列。 |
+| dateCreated | 日付時刻文字列。 |
+| averageRating | 0 ～ 5のスケールの数値文字列（例：&quot;4.5&quot;）。 |
+| ratingsCount | 数値文字列。 |
+| 価格 | 数値文字列。 APIは通貨を提供したり、通貨を変換したりしません。 |
+| sessionStarttime | セッションの開始時刻と一致する日付時刻文字列。 |
+| sessionEndTime | セッションの終了時刻と一致する日付時刻文字列。 |
+
+**日付時刻形式：** yyyy-MM-dd&#39;T&#39;HH:mm:ss.SSS&#39;Z&#39;例： 2026-11-01T00:00:00.000Z UTCを使用
+
+**範囲ルール**
+
+* 範囲ごとに、下限値（gtまたはgte）と上限値（ltまたはlte）をそれぞれ1つまで使用できます。 gtとgteを組み合わせたり、ltとlteを組み合わせたりしないでください。
+* セッション範囲には、**両方**&#x200B;のsessionStartTimeとsessionEndTimeが必要で、空でない範囲オブジェクトが1つずつ必要です。
+* セッションの開始境界は、現在の日(UTC)の開始日より前にすることはできません。
+* 開始下限を指定する場合、最後の終了上限までのスパンを負の値にすることはできません。**366暦日**&#x200B;を超えることはできません。
+
+#### リクエストの例
+
+```
+BASE_URL='https://search.example.com/almsearch/api/v1/stage1/950001/REPLACE_WITH_UUID'
+curl --request POST "$BASE_URL/search?page=0&size=10" 
+--header 'Content-Type: application/json' 
+--header 'Accept: application/json' 
+--data '{
+"query": "leadership",
+"lang": ["en_US"],
+"queryMatchType": "phrase_and_match",
+"includeOrQueryInSearch": true,
+"filters": {
+"terms": {
+"loType": ["course"],
+"deliveryType": ["Self Paced"]
+},
+"range": {
+"averageRating": [{"gte": "4.0"}]
+}
+},
+"sort": {"name": "publishDate", "order": "desc"}
+}'
+```
+
+学習目標を一覧表示するには、同じURLに`{"filters":{},"lang":["en_US"]}`を送信します。
+
+#### 回答
+
+| **フィールド** | **タイプ** | **説明** |
+|----|----|----|
+| 結果 | publicSearchResponseの配列 | 現在のページ。 一致するものがない場合[]。 |
+| 請求 | オブジェクト | サービスが解釈した要求には、既定値も含まれます。 それは必ずしも送った物と同じとは限りません。 |
+| 自分自身 | string | 現在のページの絶対URL。 |
+| next | string | 次ページのURL。 ページのサイズよりも結果の数が少ない場合は省略されます。 最後のページ全体にnextを含めることができ、その後に続いても結果は返されません。 |
+| カウント | integer | ページの長さではなく、一致した合計数。 非常に大きな結果セットの場合、合計は概算になります。 |
+
+次のページを取得するには、同じ本文&#x200B;**を持つ** POSTリクエストを次のURLに送信します。 GET依頼を送信しない。 次のURLには、ページとサイズが保持され、その他のクエリパラメーターは保持されません。
+
+```
+{
+"results": [
+{
+"loId": "course:101",
+"loType": "course",
+"status": "Published",
+"name": "Leadership foundations",
+"briefDescription": "Build leadership skills.",
+"deliveryType": "Self Paced",
+"duration": 3600,
+"authors": ["Example Author"],
+"tags": ["leadership"],
+"catalogInfo": [{"id": "10", "name": "Default Catalog"}]
+}
+],
+"request": {
+"filters": {},
+"lang": ["en_US"],
+"includeOrQueryInSearch": true
+},
+"self": "<https://search.example.com/almsearch/api/v1/stage1/950001/REPLACE_WITH_UUID/search?page=0&size=10>",
+"count": 1
+}
+```
+
+### GET /filterableData
+
+アカウント全体に存在するフィルター値を返します。 これを使用して、フィルターコントロールを構築します。 検索クエリでは使用できません。 パラメーターは必要なく、ページネーションは行われません。
+
+`GET {baseUrl}/filterableData`
+
+`curl "$BASE_URL/filterableData" --header 'Accept: application/json'`
+
+#### 回答
+
+| **フィールド** | **タイプ** | **説明** |
+|----|----|----|
+| 条件 | オブジェクト：フィルタキー→文字列の配列 | 使用可能な複数値フィルター。 |
+| 範囲 | オブジェクト：フィルタキー→文字列の配列 | 存在する個別の値。 これらは、最小および最大の境界や定義済みのバケットではありません。 |
+| 期間 | オブジェクト：フィルタキー→文字列の配列 | 使用可能な単一値フィルターデータ。 |
+
+各フィルターは、最大&#x200B;**1000**&#x200B;個の異なる値を返します。 値を持たないフィルターは存在しません。 terms.availabilityには、常にseatAvailableとwaitlistAvailableが含まれています。 range.averageRatingの値には、小数点以下1桁の0 ～ 5の位取りを使用します。
+
+```
+{
+"terms": {
+"loType": ["course", "learningProgram"],
+"deliveryType": ["Self Paced"],
+"tags": ["leadership"],
+"catalogNames": ["Default Catalog"],
+"loId": ["course:101", "learningProgram:102"],
+"availability": ["seatAvailable", "waitlistAvailable"]
+},
+"range": {
+"duration": ["3600"],
+"averageRating": ["4.5"],
+"ratingsCount": ["12"]
+},
+"term": {}
+}
+```
+
+**重要：**&#x200B;返されたすべてのファセット値を/searchフィルターに直接渡さないでください。 特に、作成者の値は表示名ですが、作成者検索フィルターでは作成者IDが必要です。 enrollment-deadline値は期限であり、 enrollmentDeadlinePassedフィルターが想定する「true」および「false」の文字列ではありません。
+
+UUIDが無効な場合、エンドポイントは{}とともにHTTP 401を返します。
+
+### GET /learningObjectIds
+
+パブリック学習目標の入力されたIDが一覧表示されます。 パラメーターは必要なく、ページネーションは行われません。
+
+`GET {baseUrl}/learningObjectIds`
+
+`bash`
+
+`curl "\$BASE_URL/learningObjectIds" --header 'Accept: application/json'`
+
+#### 回答
+
+| **フィールド** | **タイプ** | **説明** |
+|----|----|----|
+| loIds | 文字列配列 | course:101、learningProgram:102、certification:103、jobAid:104などの個別のタイプのID。 存在しない場合は[]。 |
+
+エンドポイントは最大&#x200B;**10,000**&#x200B;個のIDを返すので、完全な書き出しであることが保証されていません。 注文は保証されていません。
+
+```
+{
+"loIds": ["course:101", "learningProgram:102", "jobAid:104"]
+}
+```
+
+### GET /loSummary
+
+コースのインスタンスごとにシートとキャンセル待ちのデータを返します。
+
+`GET {baseUrl}/loSummary?loId=course%3A101`
+
+| **クエリパラメーター** | **タイプ** | **必須** | **説明** |
+|----|----|----|----|
+| loId | string | 可 | コースの入力されたID（例：course:101）。 APIでは、コースIDとして最後のコロンの後の部分が使用されます。 |
+
+```
+curl --get "$BASE_URL/loSummary"
+--data-urlencode 'loId=course:101'
+--header 'Accept: application/json'
+```
+
+#### 回答
+
+| **フィールド** | **タイプ** | **説明** |
+|----|----|----|
+| 結果 | losummaryResponseEntityの配列 | 最大&#x200B;**1000**&#x200B;個のインスタンスサマリー。 ページ分割されていません。 |
+| カウント | integer | 一致した合計数。 返されるエントリの数を超えることができます。 |
+
+```
+{
+"results": [
+{
+"instanceId": "201",
+"courseId": "101",
+"accountId": "950001",
+"seatConsumed": 15,
+"seatLimit": 20,
+"waitlistLimit": null,
+"waitlistCount": 0,
+"seatAvailable": true,
+"waitlistAvailable": true
+}
+],
+"count": 1
+}
+```
+
+一致するものがない場合、応答は`{"results":[],"count":0}`です。 loIdを省略した場合、エンドポイントはHTTP 400を返します。 UUIDが無効な場合は、`{"results":null,"count":0}`を含むHTTP 401を返します。
+
+このエンドポイントは、UUID、アカウント、およびコースを確認します。 コース自体が公開カタログを通じて利用可能かどうかはチェックされません。 `search`を使用して公開コースを検索します。
+
+本文が空または部分的なHTTP 200応答では、すべての検索に成功したとは限りません。
+
+### POST /categories
+
+カタログ、推奨役割、および推奨製品を取得します。
+
+```
+POST {baseUrl}/categories
+Content-Type: application/json
+```
+
+#### リクエストの本文
+
+| **フィールド** | **タイプ** | **既定** | **説明** |
+|----|----|----|----|
+| includeCatalogInfo | ブール値 | false | カタログを含めます。 |
+| includeRecommendationRoles | ブール値 | false | 推奨ロールを含めます。 |
+| includeRecommendationProducts | ブール値 | false | 推奨製品を含める。 |
+| catalogIds | 文字列配列 | なし | これらのカタログのみを返します。例： [&quot;10&quot;、&quot;11&quot;]。 |
+| roleIds | 文字列配列 | なし | これらのロールのみを返します。 「923」または「recommendationRole:924」を受け入れます。 |
+| productIds | 文字列配列 | なし | これらの製品のみを返品してください。 「23」または「recommendationProduct:24」を受け入れます。 |
+| lang | string | なし | 承諾しましたが、現在の応答内容は変更されません。 |
+| ページ | integer | 0 | IDでフィルターしない各カテゴリリストに個別に適用される0から始まるページ。 |
+| サイズ | integer | 10 | レスポンス全体ではなく、各カテゴリ・リストのページ・サイズ。 |
+
+知っておくべき行動：
+
+* {}は{}を返します。 IDリストの場合、含めるフラグはオンになりません。 フラグも設定します。
+* 空でないIDリスト&#x200B;**は、そのカテゴリのページ割り付け**&#x200B;をバイパスします。最大10,000エントリです。 空のリストは、IDフィルターがないことを意味します。
+* 役割IDおよび製品IDの場合、APIは最後のコロンの後の部分を使用し、数値の場合にのみ使用します。 無効なエントリは破棄されます。 空でないリストに無効なIDだけが含まれている場合は、何も返されません。 フィルタリングされていないリストには戻りません。
+* 応答順序が要求順序に従っていません。
+
+#### リクエストの例
+
+```
+{
+"includeRecommendationRoles": true,
+"includeRecommendationProducts": true,
+"includeCatalogInfo": true,
+"catalogIds": ["10"],
+"roleIds": ["recommendationRole:923"],
+"productIds": ["recommendationProduct:23"],
+"lang": "en_US",
+"page": 0,
+"size": 10
+}
+```
+
+#### 回答
+
+| **フィールド** | **タイプ** | **説明** |
+|----|----|----|
+| catalogInfo | catalogInfoの配列 | 要求された空でない場合にのみ存在します。 有効、公開カタログのみ。 |
+| recommendationRoles | recommendationRoleInfoの配列 | 要求された空でない場合にのみ存在します。 |
+| recommendationProducts | recommendationRoleInfoの配列 | 要求された空でない場合にのみ存在します。 ロールと同じシェイプです。 |
+
+役割と製品は、公開カタログに表示される学習目標から取得されます。 IDフィルターがない場合、エントリには名前とレベルが設定され、IDは設定されません。 IDフィルターでは、IDは`recommendationRole`として返されます。<id> および`recommendationProduct`:<id>. すべてのロールは、アカウント全体で同じレベルのセットを受け取ります。 レベルはロール名ごとにマップされません。 製品についても同様です。
+
+```
+{
+"catalogInfo": [
+{"id": "10", "name": "Leadership", "description": "Leadership learning"}
+],
+"recommendationRoles": [
+{"id": "recommendationRole:923", "name": "Manager", "levels": ["1", "2"]}
+],
+"recommendationProducts": [
+{"id": "recommendationProduct:23", "name": "Example Product", "levels": ["1"]}
+]
+}
+```
+
+エントリがない場合、応答は{}です。 UUIDが無効な場合、エンドポイントはHTTP 401を返します。 予期しないエラーが発生すると、{}でHTTP 500が返されます。
+
+```
+curl --request POST "$BASE_URL/categories"
+--header 'Content-Type: application/json'
+--data '{"includeCatalogInfo":true,"page":0,"size":10}'
+```
+
+### POST /searchfilters
+
+訪問者のタイプとしてカタログ、スキル、タグの名前を提示します。 学習目標は検索されません。
+
+```
+POST {baseUrl}/searchfilters
+Content-Type: application/json
+```
+
+#### リクエストの本文
+
+| **フィールド** | **タイプ** | **既定** | **説明** |
+|----|----|----|----|
+| query | string | なし | これまでに入力されたテキスト。 nullまたは空の場合、エンドポイントは{}を含むHTTP 200を返します。 サービスはクエリを小文字にしてトリミングします。 |
+| filterLoType | string | なし | クエリに値がある場合は必須です。 カタログ、スキル、タグ、カンマ区切りの組み合わせ。 大文字と小文字は区別されません。 |
+| サイズ | integer | 10 | 取得された各型&#x200B;**の**&#x200B;に一致する最大数です。応答全体の長さではありません。 |
+
+重複するタイプは削除されます。 少なくとも1つの有効な型が残っている場合、不明な型は無視されます。 有効な型が残っていない場合、エンドポイントは{}でHTTP 500を返します。 filterLoTypeが存在しないか、空でないクエリの場合、エンドポイントはHTTP 400を返します。
+
+空白のみのクエリが空の文字列のように動作するかどうかに依存しないでください。
+
+#### 回答
+
+| **フィールド** | **タイプ** | **説明** |
+|----|----|----|
+| カタログ | 文字列配列 | カタログ名。 カタログを要求した場合にのみ表示されます。 |
+| スキル | 文字列配列 | スキル名。 スキルが必要な場合にのみ提示します。 |
+| タグ | 文字列配列 | タグ名： タグを要求した場合にのみ表示されます。 |
+
+一致しない要求された型は[]を返します。 要求しなかった型は省略されます。 結果は名前であり、IDではありません。 重複する名前が削除される前に、サービス制限はサイズによって一致するため、サイズよりも明確な名前を少なくできます。 順序、数、ページ割り付けは提供されません。
+
+照合では、入力された語句の先頭を使用します。 カタログ名は、有効な公開カタログから取得されます。 スキルとタグは、現在の検索の学習目標に限定されません。
+
+```
+curl --request POST "$BASE_URL/searchfilters"
+--header 'Content-Type: application/json'
+--data '{"query":"lead","filterLoType":"catalog,skill,tag","size":10}'
+```
+
+```
+{
+"catalogs": ["Leadership"],
+"skills": ["Leadership fundamentals"],
+"tags": ["leadership"]
+}
+```
+
+### 応答スキーマ
+
+#### PublicSearchResponse
+
+値を持たないフィールドは省略されます。 表示されるフィールドは、学習オブジェクトタイプとそのデータによって異なります。
+
+| **フィールド** | **タイプ** | **説明** |
+|----|----|----|
+| loId | string | 入力されたID、\&lt;loType\>:\&lt;id\>です。 |
+| loType | string | コース、学習プログラム、資格認定、作業計画書。 |
+| 学習目標 | string | 公開済み |
+| 名前 | string | ローカライズされた名前 空の文字列を指定できます。 |
+| 説明 | string | コース、学習パス、資格認定のローカライズされた概要 作業計画書に設定されていません。 |
+| briefDescription | string | ローカライズされた簡単な説明。 空の文字列を指定できます。 |
+| deliveryType | string | クラスルーム、バーチャルクラスルーム、ミックス済み、セルフペースまたはアクティビティ。 不明な未処理の値が変更されずに返されます。 |
+| duration | integer | 単位変換なしのデュレーション。 |
+| publishDate | string | 発行日。 |
+| dateCreated | string | 作成日。 |
+| 作成者 | 文字列配列 | 作成者の表示名。 存在しない場合[]。 作成者フィルターではIDが使用されます。 |
+| タグ | 文字列配列 | コースおよび作業計画書のタグ。 |
+| loSkillNames | 文字列配列 | スキル名。 |
+| loSkillLevels | 文字列配列 | ラベルを表示するのではなく、スキルレベルのID。 |
+| averageRating | 数値 | コースと学習パスの平均評価。 [使用上の注意](https://word-edit.officeapps.live.com/we/wordeditorframe.aspx?new=1&ui=en-US&rs=en-US&mscc=1&hid=70F851A2-90AA-0001-383D-04A932A38E59&wopisrc=https%3A%2F%2Fadobe.sharepoint.com%2Fsites%2FD-ALP%2F_vti_bin%2Fwopi.ashx%2Ffiles%2Fbdc33f847de7467794be30f88524d995&wdenableroaming=1&jsapi=1&jsapiver=inline&corrid=4f2836e3-4a21-a03e-e084-535bf4331d78&usid=4f2836e3-4a21-a03e-e084-535bf4331d78&newsession=1&sftc=1&uih=sharepointcom&uihit=docaspx-inline&muv=1&ats=PairwiseBroker&cac=1&sams=1&mtf=1&sfp=1&sdp=1&hch=1&hwfh=1&dchat=1&afdflight=63&sc=%7B%22pmo%22%3A%22https%3A%2F%2Fadobe.sharepoint.com%22%2C%22pmshare%22%3Atrue%7D&wdlcid=en-US&ctp=LeastProtected&rct=Normal&csiro=1&wdredirectionreason=Unified_SingleFlush&wdorigin=Other#usage-notes)を参照してください。 |
+| ratingsCount | integer | コースと学習パスの評価の数。 |
+| thumbnailImageUrl | string | サムネールのURL。 |
+| loInstances | [LOInstance](https://word-edit.officeapps.live.com/we/wordeditorframe.aspx?new=1&ui=en-US&rs=en-US&mscc=1&hid=70F851A2-90AA-0001-383D-04A932A38E59&wopisrc=https%3A%2F%2Fadobe.sharepoint.com%2Fsites%2FD-ALP%2F_vti_bin%2Fwopi.ashx%2Ffiles%2Fbdc33f847de7467794be30f88524d995&wdenableroaming=1&jsapi=1&jsapiver=inline&corrid=4f2836e3-4a21-a03e-e084-535bf4331d78&usid=4f2836e3-4a21-a03e-e084-535bf4331d78&newsession=1&sftc=1&uih=sharepointcom&uihit=docaspx-inline&muv=1&ats=PairwiseBroker&cac=1&sams=1&mtf=1&sfp=1&sdp=1&hch=1&hwfh=1&dchat=1&afdflight=63&sc=%7B%22pmo%22%3A%22https%3A%2F%2Fadobe.sharepoint.com%22%2C%22pmshare%22%3Atrue%7D&wdlcid=en-US&ctp=LeastProtected&rct=Normal&csiro=1&wdredirectionreason=Unified_SingleFlush&wdorigin=Other#loinstance)の配列 | コース、学習パス、資格認定のインスタンス 作業計画書では省略。 |
+| catalogInfo | [CatalogInfo](https://word-edit.officeapps.live.com/we/wordeditorframe.aspx?new=1&ui=en-US&rs=en-US&mscc=1&hid=70F851A2-90AA-0001-383D-04A932A38E59&wopisrc=https%3A%2F%2Fadobe.sharepoint.com%2Fsites%2FD-ALP%2F_vti_bin%2Fwopi.ashx%2Ffiles%2Fbdc33f847de7467794be30f88524d995&wdenableroaming=1&jsapi=1&jsapiver=inline&corrid=4f2836e3-4a21-a03e-e084-535bf4331d78&usid=4f2836e3-4a21-a03e-e084-535bf4331d78&newsession=1&sftc=1&uih=sharepointcom&uihit=docaspx-inline&muv=1&ats=PairwiseBroker&cac=1&sams=1&mtf=1&sfp=1&sdp=1&hch=1&hwfh=1&dchat=1&afdflight=63&sc=%7B%22pmo%22%3A%22https%3A%2F%2Fadobe.sharepoint.com%22%2C%22pmshare%22%3Atrue%7D&wdlcid=en-US&ctp=LeastProtected&rct=Normal&csiro=1&wdredirectionreason=Unified_SingleFlush&wdorigin=Other#cataloginfo)の配列 | 学習目標を含むカタログ。 |
+| 市区町村 | 文字列配列 | 都市（コース用） プロパティ名は単数形です。 |
+| recommendationRoles | オブジェクトの配列 | 推奨ロール： ID、名前、レベル。 空の場合は省略します。 |
+| recommendationProducts | オブジェクトの配列 | 推奨製品：ID、名前、レベル。 空の場合は省略します。 |
+
+`recommendationRoles`と`recommendationProducts`では、名前とレベルの組み合わせはありません。 すべての名前は、その学習目標の統合されたレベルのセットを受け取ります。 NULLを含むID （`recommendationRole:null`など）は使用しないでください。
+
+#### LOInsance
+
+| **フィールド** | **タイプ** | **説明** |
+|----|----|----|
+| id | string | インスタンスID。 |
+| 名前 | string | インスタンス名。 |
+| 学習目標 | string | 「アクティブ」、「撤回済み」、または「削除済み」。 |
+| 価格 | 数値 | インスタンスごとに繰り返される学習目標の価格。 これは、インスタンスごとに個別の価格ではありません。 |
+
+#### LOSummaryResponseEntity
+
+| **フィールド** | **タイプ** | **説明** |
+|----|----|----|
+| instanceId | string | インスタンスID。 |
+| courseId | string | コースID。 |
+| accountId | string | アカウントID。 |
+| seatConsumed | integer | 使用されている席。 0を指定します。 |
+| 座席の上限 | 整数またはnull | 常に返される。 nullは無制限を意味します。 |
+| waitlistLimit | 整数またはnull | 常に返される。 nullは無制限を意味します。 |
+| waitlistCount | integer | キャンセル待ち学習者数。 0を指定します。 |
+| seatAvailable | ブール値 | 空席があるかどうか。 不明の場合は省略します。 |
+| waitlistAvailable | ブール値 | キャンセル待ちが学習者を受け入れるかどうか。 不明の場合は省略します。 |
+
+#### CatalogInfo
+
+| **フィールド** | **タイプ** | **説明** |
+|-------------|----------|----------------------------------------------------|
+| id | string | カタログID。 |
+| 名前 | string | カタログ名。 |
+| 説明 | string | カタログの説明 `categories`のみが返しました。 |
+
+#### RecommendationRoleInfoおよびRecommendationProductInfo
+
+両方とも`categories`応答でこのスキーマを使用します。
+
+| **フィールド** | **タイプ** | **説明** |
+|----|----|----|
+| id | string | 接頭辞ID。 IDでフィルターした場合にのみ返されます。 |
+| 名前 | string | ロールまたは製品名。 |
+| レベル補正 | 文字列配列 | カテゴリのアカウント全体の個別のレベル。 空白にすることができます。 |
+
+### エラー
+
+APIは、エラーごとに1つのエラー形式を使用しません。 エラーの中にはJSONエラーオブジェクトを返すものもあれば、空のレスポンスオブジェクトを返すものや、本文がサーバーに依存するプレーンHTTP 401レスポンスを返すものもあります。
+
+#### Errorオブジェクト
+
+| **フィールド** | **タイプ** | **説明** |
+|----|----|----|
+| 学習目標 | string | ステータス名（BAD_REQUESTやUNAUTHORIZEDなど）。 HTTPステータスコードは実際のステータスです。 |
+| コード | string | オプションのエラーコード。 |
+| title | string | 概要： |
+| 詳細 | string | オプションの詳細。 |
+| source | オブジェクト | オプション。 {&quot;info&quot;:&quot;\&lt;parameterName\>&quot;} |
+
+```
+{
+"status": "BAD_REQUEST",
+"code": "SIZE_ERROR",
+"title": "Page size exceeded",
+"detail": "The max supported value for the page size is 1000"
+}
+```
+
+#### エラー
+
+| **原因** | **HTTPステータス** | **回答** |
+|----|----|----|
+| 本文がないか、JSONの形式が間違っているか、間違ったタイプのフィールドがあります | 400 | エラーオブジェクト、タイトル無効なリクエスト本文。 |
+| /loSummaryにloIdがありません | 400 | エラーオブジェクト、タイトルにパラメーターがありません、source.infoがloIdに設定されています。 |
+| /searchで1000を超えるサイズ | 400 | Errorオブジェクト、コードSIZE_ERROR、タイトルのページサイズが超過しています。 |
+| filters.terms.loIdに25を超える値が含まれている | 400 | Errorオブジェクト、コードSIZE_ERROR、タイトルloIdが多すぎます。 |
+| filters.term、filters.terms、またはfilters.rangeに不明なキーがあります | 400 | エラーコードオブジェクト、UNSUPPORTED_FILTER。 |
+| 無効な日付またはセッション範囲 | 400 | エラーオブジェクト。 一部のエラーでは、コードRANGE_ERRORが設定されます。 |
+| 数値以外のクエリパラメーターや無効なソートなど、その他の無効な入力 | 400 | Errorオブジェクト、タイトルの汎用エラー。 入力した内容を確認します。 |
+| /searchfiltersにfilterLoTypeのない空でないクエリがあります | 400 | 単純なエラー。 本文はサーバーに依存します。 |
+| /search、/categories、または/searchfiltersのUUIDが無効です | 401 | 単純なエラー。 本文はサーバーに依存します。 |
+| /filterableDataのUUIDが無効です | 401 | {} |
+| /loSummaryのUUIDが無効です | 401 | {&quot;results&quot;:null,&quot;count&quot;:0} |
+| /searchfilters要求に有効な型がありません | 500 | {} |
+| /categoriesまたは/searchfiltersで予期しないエラーが発生しました | 500 | {} |
+| サービス内で失敗するルックアップ | 頻繁に200 | ボディが空または一部です。 |
+
+クライアントは、2xx以外のすべての本文をエラーオブジェクトと一致させる必要はありません。 リクエストがAPIに到達する前に発生したエラー（ルーティングやコンテンツネゴシエーションのエラーなど）によって、他の本文が返される場合があります。
+
+### キャッシュ
+
+`learningObjectIds`を除くすべてのエンドポイントからの応答をサーバーにキャッシュできます。 既定では、キャッシュされた応答は約15分間続きます。 そのため、Adobe Learning Managerで行った変更がAPIの応答に反映されるまでに時間がかかる場合があります。
+
+| **エンドポイント** | **キャッシュされた応答は、同じ**&#x200B;の要求によって共有されています |
+|-----------------|-----------------------------------------------------------|
+| /search | アカウント、リクエストの本文、ページ、サイズ。 |
+| /filterableData | アカウント。 |
+| /loSummary | AccountとloId。 |
+| /categories | UUIDとリクエストの本文。**ページ**&#x200B;を除く。 |
+| /searchfilters | UUIDと要求本文。 |
+
+### APIの制限
+
+| **アイテム** | **上限** |
+|----|----|
+| 検索サイズ | 1000 |
+| filters.terms.loId値 | 25 |
+| セッション範囲スパン | 366暦日 |
+| フィルターあたりのfilterableData値 | 1000 |
+| learningObjectIds ID | 10,000 |
+| loSummaryエントリ | 1000 |
+| idでフィルターされたカテゴリまたはフィルターされていないカテゴリのカテゴリエントリ | 10,000 |
+| searchfilters size default | 10、タイプごと |
+
+エンドポイントが完全な書き出しカーソルを返しません。 すべての学習目標の書き出しに、これらのエンドポイントを使用しないでください。
+
+### 使用方法の推奨
+
+* **サポートされていないフィルターです。** catalogLabelIds、OfOrTerms、compositeMatchは使用しないでください。 これらの機能はサポートされていません。
+* **評価尺度** averageRatingフィルターとfilterableDataは、0 ～ 5のスケールを使用します。 検索結果のaverageRating値は、同じ尺度を使用しない場合があります。
+* **カウント。** countは、応答が返すアイテムの数よりも大きくすることができます。 APIは解析できない項目をスキップします。
+* **空の結果。** 空の結果が必ずしも何も一致しないという証明になるとは限りません。 検索に失敗すると、HTTP 200で空の結果が生成されることがあります。
+* **入力されていないフィールドです。** bannerImageUrl、catalogLabels、インスタンスの登録および完了期限などのフィールドは、現在は返されません。 彼らを頼ってはいけません。
+* **環境セグメント。** envはパスの一部ですが、APIが返すデータは変更されません。
+* **サービスURLとドメイン。** **データ配信**&#x200B;セクションの&#x200B;**SearchサービスURL**&#x200B;を使用します。 フロントエンドからエンドポイントを呼び出すことができるのは、**リストされたドメインを許可**&#x200B;のドメインのみです。
