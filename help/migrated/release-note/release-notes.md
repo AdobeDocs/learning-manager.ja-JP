@@ -7,9 +7,9 @@ exl-id: ae9251b6-5326-42c2-881e-2ab3393d9e17
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: ba51f210cd63e074c009aa167173cfee35a44fe1
+source-git-commit: ef9a0b2025b894d8bf1211ab868d6a8e21426570
 workflow-type: tm+mt
-source-wordcount: '40347'
+source-wordcount: '40424'
 ht-degree: 55%
 ---
 # Adobe Learning Managerリリースノート
@@ -64,6 +64,10 @@ Live Hubでは、最大5,000人の出席者によるセッション、多言語�
 **学習者アシスタント用のModel Context Protocolサーバー：**&#x200B;学習者は、Model Context Protocol (MCP)サーバーを介して、既に使用しているツール（ChatGPT、Claude、カスタムエージェントなど）からLearning Managerにアクセスできます。 管理者は、統合管理者アプリでサーバーを設定します。 検索、登録の一覧表示、学習目標の取得、ユーザープロファイルの取得、学習コンテンツの質問への回答、パーソナライズされた学習パスの取得機能を提供します。
 
 [詳細情報](/help/migrated/integration-admin/feature-summary/configure-alm-mcp-server.md)
+
+**NRPSのLTIサポート：** Adobe Learning Managerは、Learning Toolsの相互運用性にあるオプションの名前とロールプロビジョニングサービスのエンドポイントを通じて、カスタム学習者属性を読み取るようになりました。 また、起動リクエストからも読み取られます。 国や都市などの属性は、グループ化可能なプロファイルフィールドに保存されます。 起動パラメーターは、Adobe Learning Managerで認識されるように必須のプレフィックスが必要です。 Moodleなどの一部の学習システムは、このエンドポイントをサポートしていません。 詳しくは、統合に関するドキュメントを参照してください。
+
+[詳細情報](/help/migrated/integration-admin/feature-summary/lti-support-for-nrps.md)
 
 **コースおよびインスタンス用のEmail Builder:** Email Builderのすべての機能が、コースレベルおよびインスタンスレベルの電子メールで利用できるようになりました。 管理者はアカウントレイアウトとテンプレートを定義し、作成者はレイアウトと書式設定を継承しながら、コースとインスタンスの電子メールをカスタマイズします。 テンプレートは、使用可能な最も近いレイアウトにリンクされます。また、テンプレートのリンクを解除して、個別に編集することもできます。 **バナー**&#x200B;と&#x200B;**署名**&#x200B;の設定が、**設定**&#x200B;タブから&#x200B;**グローバルレイアウト**&#x200B;に移動されました。このタブは削除されています。 アカウントで電子メールビルダーが既に有効になっている場合は、これらの変更が自動的に送信されます。
 
