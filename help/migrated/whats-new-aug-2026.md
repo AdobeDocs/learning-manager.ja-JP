@@ -3,7 +3,7 @@ description: Adobe Learning Managerの2026年8月リリースの新機能と強�
 jcr-language: en_us
 title: Adobe Learning Manager 2026年8月リリースの新機能
 exl-id: da46f186-3ff3-422a-af49-31c7405fd584
-source-git-commit: 123ab618e2e052ef63800463be939de93b5eb99f
+source-git-commit: fea5a3eb1eddc5622c70103374f8b705a6b75534
 workflow-type: tm+mt
 source-wordcount: '2644'
 ht-degree: 0%
@@ -228,7 +228,7 @@ Report Builderは、Adobe Learning Managerの他の地域で利用可能な固�
 |---|---|
 | **MQA：最新スコアと最高スコア** | 試行が複数あるモジュールの場合、作成者は、最新または最高試行スコアを学習者トランスクリプトに記録し、成績表の計算に使用するかどうかを選択できるようになりました。 「最新バージョン」は既存のデフォルトであり、設定が構成されていない場合はそのままです。 詳細については、[著者のための成績表](/help/migrated/authors/feature-summary/alm-author-gradebook.md#configurescoresettingsmultipleattempts)の詳細をご覧ください。 |
 | **コンテンツライブラリのコンテンツプレビュー** | 作成者は、アップロードしたコンテンツファイルを、コースに追加する前に、コンテンツライブラリで直接プレビューできるようになりました。 [コンテンツライブラリのプレビュー](/help/migrated/authors/feature-summary/content-library.md#previewcontentlibrary)に関する詳細をご覧ください。 |
-| **増分ユーザーレポート** | 新しいAPIベースのユーザーレポートでは、前回のリクエスト以降に作成または変更されたユーザーのみが返され、自動ユーザー同期ワークフローを使用して、大きなアカウントのデータ転送が削減されます。 [増分ユーザーレポート](/help/migrated/incremental-user-report.md)の詳細をご覧ください。 |
+| **増分ユーザーレポート** | 新しいAPIベースのユーザーレポートでは、前回のリクエスト以降に作成または変更されたユーザーのみが返され、自動ユーザー同期ワークフローを使用して、大きなアカウントのデータ転送が削減されます。 [増分ユーザーレポート](/help/migrated/api-changes-august-2026.md#incremental-user-report)の詳細をご覧ください。 |
 | **Fluidicプレーヤーの11の新しい言語** | Fluidicプレーヤーは、右から左に表記される(RTL)スクリプトのサポートを含め、11の追加言語をサポートするようになりました。 [Fluidicプレーヤー](/help/migrated/learners/feature-summary/fluidic-player.md)の詳細をご覧ください。 |
 | **LTIモジュールの移行** | 移行ツールを使用して、既存のLTI 1.1モジュールをLTI 1.3に移行できるようになりました。 [モジュールのLTI移行](/help/migrated/integration-admin/feature-summary/migration-manual.md#migrationofltimodules)の詳細をご覧ください。 |
 | **電子メールビルダー：リッチテキストエディターのサポート** | Adobe Learning Managerの電子メールテンプレートが、リッチテキスト書式設定、添付ファイル、およびカスタム自動化をサポートするようになりました。 [Email Builder](/help/migrated/administrators/feature-summary/email-builder.md)の詳細情報。 |
