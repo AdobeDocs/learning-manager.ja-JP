@@ -3,9 +3,9 @@ description: AIクライアントにAdobe Learning Managerへのアクセスを1
 jcr-language: en_us
 title: AIクライアントをAdobe Learning Managerに接続
 exl-id: dfb3d08d-405d-468c-9126-71a345815d5c
-source-git-commit: 89aa1b5ab02eed8a61507ab162fcbbd384e6c5fc
+source-git-commit: 4dd14225ae90a344f9090e7a415077c3b449240b
 workflow-type: tm+mt
-source-wordcount: '232'
+source-wordcount: '271'
 ht-degree: 0%
 ---
 
@@ -19,11 +19,11 @@ ht-degree: 0%
 2. コネクターのリストでAdobe Learning Manager コネクターを見つけます。
 3. **Connect**&#x200B;を選択します。
 4. 接続を認証し、メッセージが表示されたらAdobe Learning Managerアカウントの詳細を入力します。
-5. 学習について質問します。 アイデアについては、[学習者へのサンプルプロンプト](/help/migrated/learners/feature-summary/sample-prompts-for-learners.md)をご覧ください。
+5. 学習について質問します。 アイデアについては、[学習者向けのサンプルプロンプト](/help/migrated/learners/feature-summary/sample-prompts-for-learners.md)をご覧ください。
 
 >[!NOTE]
 >
->1回認証します。 リクエストは独自の権限で実行されるので、Adobe Learning Managerでアクセスできる内容のみを確認できます。
+>1回認証します。 リクエストは独自の権限で実行されるので、Adobe Learning Managerでアクセスできる内容のみを確認できます。 学習コンテンツに関する質問への回答には、Adobe Learning Manager Learning Assistantの回答とは表現、形式、および詳細レベルが異なる場合があります。 AIクライアントは、独自のモデルと指示を使用して、表示された回答を作成します。 これは予期された動作です。
 
 ## トラブルシューティング
 

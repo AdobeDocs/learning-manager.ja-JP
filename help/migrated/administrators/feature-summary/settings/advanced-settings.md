@@ -6,9 +6,9 @@ exl-id: 7047c89f-5f1c-4e0a-a908-20ef0eb9667d
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: c061ccbefe8d40154220587796062d335e35de77
+source-git-commit: d0e6ca1bc7e74c18b555ee253caae2ee4b7c8943
 workflow-type: tm+mt
-source-wordcount: '2307'
+source-wordcount: '2430'
 ht-degree: 1%
 ---
 # Adobe Learning Managerの詳細設定
@@ -296,7 +296,7 @@ To add a content folder, follow the steps:
 
 ## 休日
 
-Adobe Learning Managerの&#x200B;**祝日**&#x200B;設定を使用すると、組織全体の祝日を定義できます。 休日はインストラクターカレンダーに非稼働日として表示されます。ライブのスケジュールを設定する際に、インストラクターが休暇を利用できるかどうかに影響します
+Adobe Learning Managerの&#x200B;**祝日**設定を使用すると、組織全体の祝日を定義できます。 休日はインストラクターカレンダーに非稼働日として表示されます。ライブのスケジュールを設定する際に、インストラクターが休暇を利用できるかどうかに影響します
 ハブセッション。
 
 ### キーポイント
@@ -322,6 +322,23 @@ Adobe Learning Managerの&#x200B;**祝日**&#x200B;設定を使用すると、�
 物理的または仮想的な教室の場所のライブラリを作成および管理します。 これらの場所は、作成者や管理者がインストラクター主導のトレーニング(ILT)イベントを設定する際に使用できます。 この機能により、人数制限や位置情報など、教室の詳細が事前に設定され、簡単にアクセスできるようになります。
 
 詳しくは、[Adobe Learning Managerに教室の場所を追加する](/help/migrated/administrators/feature-summary/classroom.md)を参照してください。
+
+## 公開カタログ
+
+Adobe Learning Managerの公開カタログ設定により、管理者はログインを必要とせずにビジターが学習コンテンツにアクセスできるように設定できます。 管理者は、どのカタログを公開するかを制御したり、検索エンジンやAIアシスタントによる公開学習ページの検出方法を設定したり、サービスエンドポイントや許可されたドメインを使用したカスタムまたはヘッドレス学習体験のデータ配信を設定したりできます。
+
+<!-- Administrators can control which catalogs are publicly available, enable content playback for eligible learning modules, and configure how search engines and AI assistants discover public learning pages.-->
+
+**要点**
+
+- 特定のカタログを選択するか、すべてのカタログに公開してアクセスできるようにします。
+- 訪問者は、ログインせずにコース、学習パス、資格認定を参照できます。
+  <!-- Enable content playback for supported self-paced learning modules marked for public consumption by authors.-->
+- 検索およびAIクローラーのパブリック検出機能と制御アクセスを構成します。
+- デフォルトおよび個別の学習目標メタデータを設定します。
+- カスタムまたはヘッドレス学習体験のデータ配信設定を管理します。
+
+詳細については、[Learning manager Adobeのログインなしの学習](../non-logged-in-experience.md)を参照してください。
 
 ## レポート
 

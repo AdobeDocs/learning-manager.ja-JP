@@ -3,9 +3,9 @@ description: AIクライアントが学習者のトレーニングに安全に�
 jcr-language: en_us
 title: モデルコンテキストプロトコルサーバーの構成
 exl-id: 3130c36d-e63e-4cd6-b0ed-561371b9b261
-source-git-commit: 89aa1b5ab02eed8a61507ab162fcbbd384e6c5fc
+source-git-commit: 7e1fc94ef04248d9fe863ceedd7c9b2b4d9e5e97
 workflow-type: tm+mt
-source-wordcount: '694'
+source-wordcount: '740'
 ht-degree: 1%
 ---
 
@@ -22,30 +22,30 @@ ht-degree: 1%
 ## MCPサーバーの作成
 
 1. Adobe Learning Managerに管理者としてログインします。
-2. **Learning**&#x200B;のAI > **MCPサーバー**&#x200B;に移動します。
+2. **学習のAI** > **MCPサーバー**&#x200B;に移動します。
 3. **新しいMCPサーバー**&#x200B;を選択します。
 4. 説明を含むサーバーの詳細を入力します。
 
    * **サーバー名：**&#x200B;最大50文字までの名前を入力してください。
    * **説明：**&#x200B;最大150文字の簡単な説明を入力してください。
    * **URL:**&#x200B;会社またはアプリケーションのURLを入力してください。
-   * **リダイレクトドメイン：**&#x200B;接続する各AIクライアントのドメインを入力してください（[http://\*.chatgpt.com](https://encoded-592c9deb-987b-4562-aa3c-9fa3d37d83e9.uri/http%3a%2f%2f*.chatgpt.com)または[http://\*.claude.ai](https://encoded-592c9deb-987b-4562-aa3c-9fa3d37d83e9.uri/http%3a%2f%2f*.claude.ai)など）。 このフィールドは必須です。
+   * **リダイレクトドメイン：**&#x200B;接続する各AIクライアントのHTTPSドメインを、1行につき1つのドメインで入力します。 例えば、 https://chatgpt.comまたはhttps://claude.aiと入力します。 ドメインのみを入力し、完全なコールバックURLは入力しないでください。また、パスやクエリパラメーターは入力しないでください。 このフィールドは必須です。
 
-   ![](assets/2_Administrator--Configure-MCP-image1.png)
+   ![](/help/migrated/administrators/feature-summary/assets/2_Administrator--Configure-MCP-image1.png)
 
 5. 「**次へ**」を選択します。
 6. **使用可能なツール**&#x200B;ページで、サーバーが表示する学習者ツールを確認します。 MCPツールに関する詳細で状況に応じた、目的に応じた説明を提供します。各ツールについて、状況に応じた詳細な説明を提供します。 正確な説明は、MCPと互換性のあるクライアントが適切なツールを選択して呼び出すのに役立ちます。 ツールの目的、サポートされているタスク、予想される入力、および一般的なユースケースを含めます。
 
-   ![](assets/2_Administrator--Configure-MCP-image2.png)
+   ![](/help/migrated/administrators/feature-summary/assets/2_Administrator--Configure-MCP-image2.png)
 
    各ツールの&#x200B;**表示**&#x200B;を選択すると、ツールが選択されているタイミングとツールの応答方法を確認するための手順が表示されます。
 
-   ![](assets/2_Administrator--Configure-MCP-image3.png)
+   ![](/help/migrated/administrators/feature-summary/assets/2_Administrator--Configure-MCP-image3.png)
 
 7. 左側のナビゲーションウィンドウで&#x200B;**クライアント資格情報**&#x200B;を選択します。
 8. **MCPエンドポイントURL**、**クライアントID**&#x200B;および&#x200B;**秘密鍵**&#x200B;をコピーします。 各値の横にある「**コピー**」を選択します。
 
-   ![](assets/2_Administrator--Configure-MCP-image4.png)
+   ![](/help/migrated/administrators/feature-summary/assets/2_Administrator--Configure-MCP-image4.png)
 
 9. 「**閉じる**」を選択します。
 
@@ -62,16 +62,16 @@ ht-degree: 1%
 1. **使用可能なツール**&#x200B;ページで、ツールの&#x200B;**アクション**&#x200B;メニューを選択します。
 2. **MCPツール構成** \> **編集**&#x200B;を選択します。
 
-   ![](assets/2_Administrator--Configure-MCP-image5.png)
+   ![](/help/migrated/administrators/feature-summary/assets/2_Administrator--Configure-MCP-image5.png)
 
 3. **ツールの編集**&#x200B;ダイアログで、**説明/説明**&#x200B;を更新します。
 
-   ![](assets/2_Administrator--Configure-MCP-image6.png)
+   ![](/help/migrated/administrators/feature-summary/assets/2_Administrator--Configure-MCP-image6.png)
 
 4. [**プロンプトの例**]で、プロンプトを編集します。 プロンプトを追加するには、**別の例を追加**&#x200B;を選択します。
 5. 「**保存**」を選択します。
 
-ツールを元の表現に戻すには、ツールの&#x200B;**アクション**&#x200B;メニューを選択し、**MCPツール構成** \> **リセット**&#x200B;を選択します。
+ツールを元の表現に戻すには、ツールの&#x200B;**アクション**&#x200B;メニューを選択し、**MCPツールの構成** > **リセット**&#x200B;を選択します。
 
 ## MCPサーバーの編集
 
@@ -101,6 +101,9 @@ ht-degree: 1%
 
 **AIクライアントが間違ったツールを使用しています。**
 変更したツールの説明を確認します。 **[リセット]**&#x200B;を選択して、元の表現に戻します。
+
+**セットアップ中に[次へ]を選択すると、「パスまたはクエリパラメーターを指定しないでください」というメッセージが返されます。**
+アプリケーションの詳細ページで**リダイレクトドメイン**&#x200B;を確認してください。 完全なコールバックURLをHTTPSドメインに置き換えます。 例えば、 https://claude.ai/api/mcp/auth_callbackをhttps://claude.aiに置き換えます。 クエリパラメーターを削除してから、セットアップを続行してください。
 
 ## ベストプラクティス
 

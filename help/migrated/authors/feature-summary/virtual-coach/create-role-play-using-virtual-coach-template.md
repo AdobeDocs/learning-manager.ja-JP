@@ -6,9 +6,9 @@ exl-id: f37e93ef-6d76-4b7c-b4c3-f3f8c57b143c
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: c061ccbefe8d40154220587796062d335e35de77
+source-git-commit: 374e4c4191fad77cf58e9261bc15b050cd5c074b
 workflow-type: tm+mt
-source-wordcount: '365'
+source-wordcount: '406'
 ht-degree: 0%
 ---
 
@@ -23,7 +23,9 @@ Virtual Coachの&#x200B;**おすすめ**&#x200B;および&#x200B;**利用可能�
 >[!TIP]
 >
 >テンプレートを選択しても、デフォルト設定にロックされるわけではありません。 テンプレートを選択すると、ペルソナの背景、トピック、スコアの重み、会話の開始など、すべてのフィールドを編集できます。 テンプレートは、最終的なデザインではなく、出発点として扱います。 設定可能な各フィールドの詳細な説明については、[仮想コーチロールプレイの作成と公開](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md)を参照してください。
-
+>
+>
+>パブリッシュする前に、合格スコア、トピックの重み、ナレッジ/スタイル比、学習者プレゼンテーションのアップロードオプションは、ロールプレイがパブリッシュされるまでは編集できないことに注意してください。 その後、彼らはロックされています。 詳細については、[公開後にロックされた設定](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing)を参照してください。
 
 1. 作成者としてAdobe Learning Managerにログインします。
 2. 左側のナビゲーションパネルで「**仮想コーチ**」を選択します。

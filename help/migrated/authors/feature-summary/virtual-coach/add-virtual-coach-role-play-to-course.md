@@ -6,13 +6,15 @@ exl-id: c33ec5e4-0e96-4452-ada7-d48f9c71a123
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: c061ccbefe8d40154220587796062d335e35de77
+source-git-commit: 374e4c4191fad77cf58e9261bc15b050cd5c074b
 workflow-type: tm+mt
-source-wordcount: '926'
+source-wordcount: '969'
 ht-degree: 0%
 ---
 
 # バーチャルコーチロールプレイのコースへの追加
+
+## 概要
 
 作業計画書としてバーチャルコーチのロールプレイをPublishし、それをコースに追加して、学習者が構造化された学習過程の一部としてアクセスできるようにします。
 
@@ -65,6 +67,8 @@ ht-degree: 0%
 >[!NOTE]
 >
 >ロールプレイのコンテンツへの変更など、作業計画書に加えた変更は、それが追加されたすべてのコースに自動的に反映されます。 ロールプレイが正式な評価の一部である場合は、変更を行った後に作業計画書を再公開して、学習者に最新バージョンを表示できるようにします。
+>
+>これは、合格スコア、トピックの重み、ナレッジ/スタイル比、学習者プレゼンテーションのアップロードオプションには適用されません。 ロールプレイが公開されるとロックされるので、作業計画書を更新しても変更できません。 詳細については、[公開後にロックされた設定](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing)を参照してください。
 
 ## 学習の過程でバーチャルコーチをパッケージ化する
 

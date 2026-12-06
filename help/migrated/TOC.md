@@ -3,10 +3,10 @@ user-guide-title: Adobe Learning Manager ガイド
 breadcrumb-title: Learning Manager
 user-guide-description: Adobe Learning Manager のドキュメント
 nudge: true
-source-git-commit: f00d2be7e631c4c16cde39f504897731a12acd37
+source-git-commit: a5927951997c5901a39d8c8c040d9996eca4435f
 workflow-type: tm+mt
-source-wordcount: '1941'
-ht-degree: 32%
+source-wordcount: '1948'
+ht-degree: 31%
 ---
 
 # Adobe学習マネージャーユーザーガイド {#using}
@@ -67,6 +67,7 @@ ht-degree: 32%
     * [アクティブなフィールド](/help/migrated/administrators/feature-summary/active-fields.md)
   * [セーフ試験ブラウザーを有効にする](./administrators/feature-summary/safe-exam-browser.md)
   * [教室の場所を追加](administrators/feature-summary/classroom.md)
+  * [Adobe Learning Managerのログインなしの学習](/help/migrated/administrators/feature-summary/non-logged-in-experience.md)
   * [コースインスタンスと学習パスの作成](administrators/feature-summary/courses.md)
   * [グループ（チーム）提出とルーブリックベースの評価](/help/migrated/administrators/feature-summary/team-submissions-and-rubrics.md)
   * [モジュールのアクセス時間制御](/help/migrated/administrators/feature-summary/module-access-time-control.md)
@@ -88,7 +89,6 @@ ht-degree: 32%
       * [概要](/help/migrated/administrators/feature-summary/experience-builder/customization-overview.md)
       * [Experience Builderのカスタマイズ](/help/migrated/administrators/feature-summary/experience-builder/customization-experience-builder.md)
     * [Experience Builderのガイドラインと制限事項](/help/migrated/administrators/feature-summary/experience-builder/experience-builder-guidelines.md)
-    * [Experience Builderでのログインなしのエクスペリエンス](/help/migrated/administrators/feature-summary/experience-builder/non-logged-in-experience.md)
     * [セルフ登録にログインしていないメニューURLを使用する](/help/migrated/administrators/feature-summary/experience-builder/non-logged-in-menu-url-self-registration.md)
   * 設定 {#settings}
     * [概要](/help/migrated/administrators/feature-summary/settings/settings-overview.md)
@@ -170,7 +170,6 @@ ht-degree: 32%
   * [スキルドメインへのスキルのマッピング](administrators/feature-summary/curation-skills.md)
   * [ネイティブな拡張機能](administrators/feature-summary/native-extensibility.md)
   * [複数登録](administrators/feature-summary/multiple-enrollment.md)
-  * [ログインなしのエクスペリエンス（学習者向け）](administrators/feature-summary/non-logged-in-experience-learners.md)
   * [学習プログラム](administrators/feature-summary/learning-programs.md)
   * [製品用語](administrators/feature-summary/product-terminology.md)
 * 統合管理者 {#integration}
@@ -226,6 +225,7 @@ ht-degree: 32%
   * [ユーザーログイン](authors/feature-summary/user-login.md)
   * [コンテンツライブラリ](authors/feature-summary/content-library.md)
   * [コースの作成、変更、パブリッシュ](authors/feature-summary/courses.md)
+  * [ログインしていないコースの作成](./authors/feature-summary/non-logged-in-course.md)
   * [安全な試験ブラウザーでコースを作成する](./authors/feature-summary/create-a-course-with-safe-exam-browser.md)
   * [学習パスの作成](/help/migrated/authors/feature-summary/create-learning-path.md)
   * [カタログ](authors/feature-summary/catalogs.md)
@@ -311,6 +311,7 @@ ht-degree: 32%
   * [ログイン](learners/feature-summary/user-login.md)
   * [プロファイル設定](learners/feature-summary/settings.md)
   * [カタログ](learners/feature-summary/catalogs.md)
+  * [パブリックカタログでコースを検索](../migrated/learners/feature-summary/non-logged-in-course-learners.md)
   * バーチャルコーチ {#virtualcoach}
     * [バーチャルコーチでロールプレイを練習する](learners/feature-summary/virtual-coach/practice-role-play-with-virtual-coach.md)
     * [バーチャルコーチパフォーマンスレポートについて](learners/feature-summary/virtual-coach/understand-virtual-coach-performance-report.md)

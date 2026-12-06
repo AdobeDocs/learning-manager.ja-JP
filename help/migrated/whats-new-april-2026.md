@@ -6,7 +6,7 @@ exl-id: da46f186-3ff3-422a-af49-31c7405fd584
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: c061ccbefe8d40154220587796062d335e35de77
+source-git-commit: 20a0924f2fb9abe907806aae75fc4da118c33c84
 workflow-type: tm+mt
 source-wordcount: '1802'
 ht-degree: 0%
@@ -29,7 +29,7 @@ ht-degree: 0%
 
 **レポートと分析：** SCORMコンテンツは、L2レポートで複数のクイズの試行をレポートできるようになりました。 学習者のトランスクリプトで、学習時間の計算を改善しました。 管理者向けの学習トランスクリプトレポートが更新されました。 高度な検索の機能強化が利用できます。
 
-**ログイン方式：**&#x200B;学習者、作成者、管理者向けのAdobe Learning ManagerでのOpenID Connectのログインの仕組みについて説明します。 OpenID Connect(OIDC)は、web標準で構築された一般的なログイン方法です。 多くの組織が
+**ログイン方式：**学習者、作成者、管理者向けのAdobe Learning ManagerでのOpenID Connectのログインの仕組みについて説明します。 OpenID Connect(OIDC)は、web標準で構築された一般的なログイン方法です。 多くの組織が
 従業員およびパートナー向けのIDプロバイダー（Okta、Google Workspace、Microsoft Entra IDなど）。
 
 詳細については、[OIDCでログイン](/help/migrated/oidc.md)してください。
@@ -99,7 +99,7 @@ Adobe Learning Manager(ALM)のカスタム証明書を使用すると、管理�
 
 Experience Builderのログインなしのエクスペリエンスを使用すると、組織は、ログインしていないユーザーを含むすべての訪問者に学習コンテンツとポータルページを表示できます。 この機能は、ログインや登録を要求する前に、トレーニング内容をブランド化されたスムーズなプレビューで確認できるようにすることで、潜在的な学習者の関心を引き、通知し、参加するように設計されています。
 
-[Experience Builderでのログインなしのエクスペリエンス](/help/migrated/administrators/feature-summary/experience-builder/non-logged-in-experience.md)の表示
+[Experience Builderでのログインなしのエクスペリエンス](./administrators/feature-summary/non-logged-in-experience.md)の表示
 
 ## 高度な検索の機能強化
 
