@@ -3,23 +3,24 @@ description: Adobe Learning ManagerをCloud、ChatGPT Enterprise、カスタム�
 jcr-language: en_us
 title: Adobe Learning Manager Model Context Protocol server
 exl-id: 8d0a25a6-1301-4f68-8db7-e3b1d3ff6537
-source-git-commit: 89aa1b5ab02eed8a61507ab162fcbbd384e6c5fc
+source-git-commit: 7e1fc94ef04248d9fe863ceedd7c9b2b4d9e5e97
 workflow-type: tm+mt
-source-wordcount: '765'
+source-wordcount: '792'
 ht-degree: 0%
 ---
 
 # Adobe Learning Manager Model Context Protocol server
 
+## 概要
+
 モデルコンテキストプロトコル(MCP)は、AIクライアントが外部ツールを検出して呼び出すことができるオープンスタンダードです。 Adobe Learning Manager MCPサーバーを使用すると、Adobe Learning Managerの学習ツールが、カスタムエンタープライズエージェント、Claude、ChatGPT EnterpriseなどのMCP互換クライアントに表示されます。 学習者は、使用しているクライアントからトレーニングと進捗状況を受け取りますが、学習コンテンツと記録はAdobe Learning Managerに残ります。
 
 ## 動作の仕組み
 
-学習者が、自然言語のリクエストをAIクライアントに送信します。 クライアントは、最も関連性の高い学習者ツールを選択し、学習者のOAuthアクセストークンを使用してMCPサーバーを呼び出します。 Adobe Learning Managerは学習者としてツールを実行して結果を返し、クライアントが最終的な回答を作成します。
-
-各呼び出しには、学習者のIDが含まれます。 したがって、学習者は、既にアクセスを許可されているコンテンツとレコードのみを取得できます。
-
-AIクライアントがMCPサーバーを呼び出すと、対応する学習者ツールに各リクエストがルーティングされます。
+* 学習者が、自然言語のリクエストをAIクライアントに送信します。 クライアントは、最も関連性の高い学習者ツールを選択し、学習者のOAuthアクセストークンを使用してMCPサーバーを呼び出します。 Adobe Learning Managerは学習者としてツールを実行して結果を返し、クライアントが最終的な回答を作成します。
+* 各呼び出しには、学習者のIDが含まれます。 したがって、学習者は、既にアクセスを許可されているコンテンツとレコードのみを取得できます。
+* AIクライアントがMCPサーバーを呼び出すと、対応する学習者ツールに各リクエストがルーティングされます。
+* 学習コンテンツに関する質問において、クライアントのモデルとインストラクションにより、表示されている回答の表現、形式、および詳細レベルがAdobe Learning Manager Learning Assistantと比較して変化する場合があります。
 
 ## 学習者の機能
 
@@ -30,7 +31,7 @@ AIクライアントがMCPサーバーを呼び出すと、対応する学習者
 * 学習コンテンツに基づいて回答できます。
 * 目標からパーソナライズされた学習パスを生成して保存します。
 
-完全なリストについては、**学習者ツールのリファレンス**&#x200B;を参照してください。
+完全なリストについては、[学習者ツールのリファレンス](/help/migrated/learners/feature-summary/learner-tools-reference.md)を参照してください。
 
 ## お客様とパートナーの教育機関
 
@@ -51,7 +52,7 @@ AIクライアントがMCPサーバーを呼び出すと、対応する学習者
 
 ## 従業員教育
 
-ClaudeなどのAIクライアントを既に使用している従業員は、そこに学習情報を取得できます。 例えば、従業員は、Adobe Learning Managerに切り替えることなく、割り当てられた学習の確認、登録のレビュー、トピック上のコースの検索、または学習パスの要求を行うことができます。 サンプルリクエストについては、[学習者向けのサンプルプロンプト](/help/migrated/learners/feature-summary/sample-prompts-for-learners.md)を参照してください。
+ClaudeなどのAIクライアントを既に使用している従業員は、そこに学習情報を取得できます。 例えば、従業員は、Adobe Learning Managerに切り替えることなく、割り当てられた学習の確認、登録のレビュー、トピック上のコースの検索、または学習パスの要求を行うことができます。 サンプルのリクエストについては、[学習者向けのサンプルプロンプト](/help/migrated/learners/feature-summary/sample-prompts-for-learners.md)を参照してください。
 
 このアプローチにより、従業員は次のことが可能になります。
 
@@ -73,7 +74,7 @@ ClaudeなどのAIクライアントを既に使用している従業員は、そ
 
 セットアップは3つの役割に分かれています。
 
-* **Administrator:** Adobe Learning ManagerでMCPクライアントアプリケーションを作成し、管理します。 [MCPサーバーの構成](/help/migrated/administrators/feature-summary/configure-mcp-admin.md)に関する詳細をご覧ください。
+* **Administrator:** Adobe Learning ManagerでMCPクライアントアプリケーションを作成し、管理します。 [MCPサーバーの構成](/help/migrated/administrators/feature-summary/configure-mcp-admin.md)を参照してください。
 * **AIクライアント管理者：**&#x200B;サーバーを組織のエンタープライズAIクライアント（ClaudeやChatGPT Enterpriseなど）に追加します。
 * **学習者：** AIクライアントで&#x200B;**Connect**&#x200B;を選択し、接続を認証して、Adobe Learning Managerアカウントの詳細を提供します。
 

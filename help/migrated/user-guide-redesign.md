@@ -2,15 +2,15 @@
 description: コンテンツの制作からライブやオンデマンドのエクスペリエンスまで、Adobe Learning Managerはブランド化されたアカデミー、適応ジャーニー、AIエージェントを組み合わせ、パーソナライズされたラーニングを提供することで、成果を上げています。
 jcr-language: en_us
 title: Adobe Learning Managerのドキュメントへようこそ
-exl-id: 482314a1-1cb1-4fb7-aa52-ee1969c5240a211121
+exl-id: 482314a1-1cb1-4fb7-aa52-ee1969c5240a2111211
 contentowner: saghosh
 hide: true
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: 1d3ece3eefea47e3f4da30579941f9069d2b4431
+source-git-commit: 8d5b4ef85fc756a8b5b76c03372efbda90b09cc9
 workflow-type: tm+mt
-source-wordcount: '1292'
+source-wordcount: '1193'
 ht-degree: 1%
 ---
 
@@ -36,7 +36,7 @@ ht-degree: 1%
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <b><a href="/help/migrated/administrators/feature-summary/getting-started-admin.md" target="_blank" rel="referrer" title="管理者">管理者</a></b>
+                        管理者
                     </p>
                     <p class="is-size-6">アカウント、ユーザー、アクセスおよび学習パスを設定します。</p>
                 </div>
@@ -59,7 +59,7 @@ ht-degree: 1%
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <b><a href="/help/migrated/authors/feature-summary/getting-started-author.md" target="_blank" rel="referrer" title="作成者">作成者</a></b>
+                        作成者
                     </p>
                     <p class="is-size-6">コース、資格認定、コンテンツ、学習パスを作成します。</p>
                 </div>
@@ -82,7 +82,7 @@ ht-degree: 1%
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <b><a href="/help/migrated/learners/feature-summary/getting-started-learner.md" target="_blank" rel="referrer" title="学習者">学習者</a></b>
+                        学習者
                     </p>
                     <p class="is-size-6">割り当てられた学習を見つけ、把握し、追跡します。</p>
                 </div>
@@ -105,7 +105,7 @@ ht-degree: 1%
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <b><a href="/help/migrated/managers/feature-summary/getting-started-manager.md" target="_blank" rel="referrer" title="マネージャー">マネージャー</a></b>
+                        マネージャー
                     </p>
                     <p class="is-size-6">学習を割り当て、チームの進行状況を監視します。</p>
                 </div>
@@ -128,7 +128,7 @@ ht-degree: 1%
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <b><a href="/help/migrated/integration-admin/feature-summary/connectors.md" target="_blank" rel="referrer" title="統合管理者">統合管理者</a></b>
+                        統合管理者
                     </p>
                     <p class="is-size-6">システム、API、データ、ワークフローを接続します。</p>
                 </div>
@@ -143,7 +143,7 @@ ht-degree: 1%
 
 ## 管理者として学習を開始する
 
-Adobe Learning Managerの設定と管理に必要なスキルを身につけましょう。
+ALM Academyのガイド付き学習パスに従って、Adobe Learning Managerを設定および管理します。 管理者が使用できます。 リンクは新しいタブで開くため、ログインが必要な場合があります。
 
 <div class="columns">
 
@@ -159,7 +159,7 @@ Adobe Learning Managerの設定と管理に必要なスキルを身につけま�
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <a href="https://content.adobelearningmanageracademy.com/app/learner?accountId=98632&sdid=N7FDRBP4&mv=partner#/learningProgram/168917" target="_blank" rel="referrer" title="コースおよびコンテンツ管理">コースとコンテンツの管理</a>
+                        コースおよびコンテンツ管理
                     </p>
                     <p class="is-size-6">この学習ジャーニーを通じて、学習コンテンツを効果的に作成、整理、管理する方法について説明します。</p>
                 </div>
@@ -180,7 +180,7 @@ Adobe Learning Managerの設定と管理に必要なスキルを身につけま�
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <a href="https://content.adobelearningmanageracademy.com/app/learner?accountId=98632&sdid=NC5FR6Y3&mv=partner#/learningProgram/168919" target="_blank" rel="referrer" title="ポータルとエクスペリエンス">ポータルとエクスペリエンス</a>
+                        ポータルとエクスペリエンス
                     </p>
                     <p class="is-size-6">Experience Builderを使用して、カスタムブランドポータルと魅力的な一般向けホームページを構築する方法について説明します。</p>
                 </div>
@@ -201,7 +201,7 @@ Adobe Learning Managerの設定と管理に必要なスキルを身につけま�
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <a href="https://content.adobelearningmanageracademy.com/app/learner?accountId=98632&sdid=NGWGR372&mv=partner#/learningProgram/168920" target="_blank" rel="referrer" title="管理とアクセス">管理とアクセス</a>
+                        管理とアクセス
                     </p>
                     <p class="is-size-6">ここでは、役割の構成、権限の管理、ガバナンス・フレームワークの確立を行う方法について説明します。</p>
                 </div>
@@ -222,7 +222,7 @@ Adobe Learning Managerの設定と管理に必要なスキルを身につけま�
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <a href="https://content.adobelearningmanageracademy.com/app/learner?accountId=98632&sdid=NLMHQYH1&mv=partner#/learningProgram/168921" target="_blank" rel="referrer" title="承認とコンプライアンス">承認とコンプライアンス</a>
+                        承認とコンプライアンス
                     </p>
                     <p class="is-size-6">コンプライアンス認証を設定する方法、カスタム証明書を設計する方法、学習者の達成を称えるバッジを作成する方法について説明します。</p>
                 </div>
@@ -243,7 +243,7 @@ Adobe Learning Managerの設定と管理に必要なスキルを身につけま�
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <a href="https://content.adobelearningmanageracademy.com/app/learner?accountId=98632&sdid=NQCJQTQZ&mv=partner#/learningProgram/168918" target="_blank" rel="referrer" title="学習体験ジャーニー">学習体験ジャーニー</a>
+                        学習体験ジャーニー
                     </p>
                     <p class="is-size-6">学習プランを使用してコースを構造化されたパスに配置し、登録を自動化する方法について説明します。</p>
                 </div>
@@ -264,7 +264,7 @@ Adobe Learning Managerの設定と管理に必要なスキルを身につけま�
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <a href="https://content.adobelearningmanageracademy.com/app/learner?accountId=98632&sdid=NV3KQPZY&mv=partner#/learningProgram/168922" target="_blank" rel="referrer" title="レポートと分析">レポートと分析</a>
+                        レポートと分析
                     </p>
                     <p class="is-size-6">ダッシュボードとレポートを変形して、リーダーシップを発揮するための有意義な意思決定を行う方法について説明します。</p>
                 </div>
@@ -276,9 +276,13 @@ Adobe Learning Managerの設定と管理に必要なスキルを身につけま�
 
 </div>
 
-主な機能に焦点を当てたコースを選択するか、ガイド付き学習パスに従います。 アカデミーのリンクが新しいタブで開き、ログインが必要になる場合があります。
 
-[**ALMアカデミーを探索**](https://cdn.content.adobelearningmanageracademy.com/?sdid=PC1PQ72T&mv=partner)
+[!BADGE ALMアカデミーを探索]{type=Informative url="https://cdn.content.adobelearningmanageracademy.com/?sdid=PC1PQ72T&mv=partner"}
+
+<!--
+[**Explore ALM Academy**](https://cdn.content.adobelearningmanageracademy.com/?sdid=PC1PQ72T&mv=partner)
+-->
+
 
 <!--
 <div style="margin-top: 1rem;">
@@ -293,6 +297,7 @@ Adobe Learning Managerの設定と管理に必要なスキルを身につけま�
 </div>
 -->
 
+
 ## Adobe Learning Managerを検索
 
 新機能や主な機能の確認、スキルの向上について説明します。
@@ -305,13 +310,15 @@ Adobe Learning Managerの設定と管理に必要なスキルを身につけま�
 
 <p><strong>Adobe Learning Managerの新機能</strong>
     </p>
-    <p>2026年8月リリースの最新機能およびアップデートをご確認ください。</p>
+    <p>2026年12月リリースの新機能とアップデートをご確認ください。</p>
+                <ul>
+                    <li><a href="/help/migrated/integration-admin/feature-summary/configure-alm-mcp-server.md">Learner Assistant用モデルコンテキストプロトコルサーバー</a></li>
+                    <li><a href="/help/migrated/administrators/feature-summary/report-builder-visualization.md">Report Builderチャートとダッシュボード</a></li>
+                    <li><a href="/help/migrated/administrators/feature-summary/insights-agent.md#create-a-report-from-an-insights-agent-answer">Report BuilderのInsights Agentレポート</a></li>
+                </ul>
                 <p>
-                    <a href="/help/migrated/whats-new.md">新機能の概要</a>
+                    <a href="/help/migrated/whats-new.md">すべての機能を検索</a> | <a href="/help/migrated/release-note/release-notes.md">リリースノート</a>
                 </p>
-                <p>
-                    <a href="/help/migrated/authors/feature-summary/content-composer/content-composer-help.md">コンテンツコンポーザー（ベータ版）</a>
-    </p>
 
 
 </td>
@@ -337,7 +344,7 @@ Adobe Learning Managerの設定と管理に必要なスキルを身につけま�
 
 </td>
    <td><img src="./help/assets/overview/learning-experience-new.png" alt="新機能を確認" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover;">
-   <p><strong>管理ツール</strong>
+   <p><strong>プラットフォームのカスタマイズ</strong>
     </p>
    <p>
                     Experience Builder<br>
@@ -357,9 +364,13 @@ Adobe Learning Managerの設定と管理に必要なスキルを身につけま�
 </tbody>
 </table>
 
-ALMを使用して、魅力的な学習体験を作成、管理、提供する方法について説明します。 今すぐパーソナライズされたデモにサインアップしてください。
+<!--
+Discover how ALM can help you create, manage, and deliver engaging learning experiences. Sign up for a personalized demo today.
+-->
 
-[**新規登録**](https://business.adobe.com/jp/resources/demo/adobe-learning-manager-lms.html?sdid=P79NQBSV&mv=partner#make-personalized-learning-the-new-normal)
+<!--
+[**Sign up**](https://business.adobe.com/jp/resources/demo/adobe-learning-manager-lms.html?sdid=P79NQBSV&mv=partner#make-personalized-learning-the-new-normal)
+-->
 
 <!--
 <div>
@@ -374,8 +385,36 @@ ALMを使用して、魅力的な学習体験を作成、管理、提供する�
 </div>
 -->
 
-## その他のリソース {#additional-resources}
+## アドビとつながる {#connect-with-us}
 
-- [リリースノート](/help/migrated/release-note/release-notes.md)
-- [コミュニティで質問](https://community.adobe.com/adobe-learning-manager-466)
-- [フィードバックを送信](https://github.com/AdobeDocs/learning-manager.en/issues)
+<table style="table-layout: fixed; width: 100%;">
+  <tbody>
+    <tr style="border: 0;">
+      <td style="width: 15%; vertical-align: middle;">
+        <img src="ask-community-1.png"
+             alt="コミュニティで質問"
+             style="width: 100%; object-fit: contain;">
+      </td>
+      <td style="width: 35%; vertical-align: middle;">
+        <p><strong>コミュニティで質問</strong></p>
+        <p>Adobe Learning Managerのユーザーとつながり、質問し、情報を共有しましょう。</p>
+        <p>
+          <a href="https://community.adobe.com/adobe-learning-manager-466">コミュニティにアクセス</a>
+        </p>
+      </td>
+      <td style="width: 15%; vertical-align: middle;">
+        <img src="send-feedback-1.png"
+             alt="フィードバックを送信"
+             style="width: 100%; object-fit: contain;">
+      </td>
+      <td style="width: 35%; vertical-align: middle;">
+        <p><strong>フィードバックを送信</strong></p>
+        <p>提案を共有し、ドキュメントの問題を報告して、コンテンツの改善にご協力ください。</p>
+        <p>
+          <a href="https://github.com/AdobeDocs/learning-manager.en/issues">フィードバックを送信</a>
+        </p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+

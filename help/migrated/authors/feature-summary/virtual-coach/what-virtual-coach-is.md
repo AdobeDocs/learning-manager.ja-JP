@@ -6,9 +6,9 @@ exl-id: f876ff9a-69d0-4317-883e-5d4a947aba29
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: c061ccbefe8d40154220587796062d335e35de77
+source-git-commit: 374e4c4191fad77cf58e9261bc15b050cd5c074b
 workflow-type: tm+mt
-source-wordcount: '1637'
+source-wordcount: '1662'
 ht-degree: 0%
 ---
 
@@ -97,6 +97,8 @@ AIは、それぞれ特定の役割を持つ2つの異なる瞬間でバーチ�
 ## スコアの仕組み
 
 すべてのロールプレイは、**ナレッジスコア** （学習者が必要なトピックをカバーし、正確な情報を提供したかどうか）と&#x200B;**スタイルスコア** （学習者がどのようにコミュニケーションしたか – ペース、明瞭度、入力者の言葉、文章長、活力）で構成される総合スコアを生成します。 作成者は、シナリオの設定時に各コンポーネントの重みを設定します。 これらのスコアの計算方法とレポートの解釈方法の詳細について説明します。 [バーチャルコーチパフォーマンスレポートについて理解する](/help/migrated/learners/feature-summary/virtual-coach/understand-virtual-coach-performance-report.md)方法について説明します。
+
+ロールプレイが公開されると、合格スコア、トピックの重み、およびナレッジ/スタイル比がロックされます。 詳細については、[公開後にロックされた設定](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing)を参照してください。
 
 ## 主な機能
 

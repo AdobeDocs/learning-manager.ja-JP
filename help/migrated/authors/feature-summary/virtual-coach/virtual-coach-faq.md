@@ -6,9 +6,9 @@ exl-id: b8955b04-4655-413a-b570-a05b1f76285c
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: c061ccbefe8d40154220587796062d335e35de77
+source-git-commit: 374e4c4191fad77cf58e9261bc15b050cd5c074b
 workflow-type: tm+mt
-source-wordcount: '1904'
+source-wordcount: '1960'
 ht-degree: 0%
 ---
 
@@ -29,9 +29,10 @@ ht-degree: 0%
 
 4. **AI共同作成アシスタントのプロンプトを適切に書くにはどうすればよいですか？**
 シナリオの概要を示す簡単な説明（`Handling price objections in enterprise sales`や`Pitching our new product to a buying committee`など）を入力します。 次に、AIアシスタントはフォローアップのための質問を行い、概要、AIペルソナ、評価トピックの作成に役立てます。 状況、ペルソナが果たす役割と懸念事項、成功の測定方法について、できる限り多くのコンテキストを提供します。最初の説明で詳しく説明することで、チャットのやり取りが減ります。 より完全なプロンプトテンプレートについては、[Gather マテリアルを使用したバーチャルコーチロールプレイ](/help/migrated/authors/feature-summary/virtual-coach/gather-materials-for-virtual-coach-role-play.md)を参照してください。
-
 5. **公開後にロールプレイを編集することはできますか？**
 はい。 ペルソナ設定、トピック、その他の設定の変更は、公開されていないロールプレイに対して直ちに有効になります。 ロールプレイが既に公開されていて学習者に割り当てられている場合は、変更を行った後に再公開して学習者に最新バージョンを表示できるようにします。
+
+   **例外：**&#x200B;公開後、4つの設定（合格スコア、トピックの重み、ナレッジ/スタイル比率、学習者自身がプレゼンテーションをアップロードできるようにする切り替え）がロックされ、編集できません。 それらをロックすると、スコアリング、完了データ、およびレポートが一貫した状態に保たれるため、すべての学習者は同じ標準に対して測定されます。 詳細については、[公開後にロックされた設定](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing)を参照してください。
 
 製品、ライセンス、管理者に関する一般的な質問については、[Adobe Learning Managerバーチャルコーチに関するFAQ](/help/migrated/authors/feature-summary/virtual-coach/virtual-coach-faq.md)を参照してください。
 
