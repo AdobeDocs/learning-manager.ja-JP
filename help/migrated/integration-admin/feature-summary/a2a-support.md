@@ -164,7 +164,7 @@ Adobe Learning Managerそのものを学習者として使用するためのス�
 
 ### 学習者アクセストークンの取得 {#obtain-token}
 
-A2Aエンドポイントでは、標準のAdobe Learning Manager OAuth 2.0認可コードフローを使用します。 すべてのOAuth URLで、エージェントカードと同じ`<your-alm-domain>`が使用されます。 詳細については、[デベロッパーマニュアル](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)を参照してください。
+A2Aエンドポイントでは、標準のAdobe Learning Manager OAuth 2.0認可コードフローを使用します。 すべてのOAuth URLで、エージェントカードと同じ`<your-alm-domain>`が使用されます。 詳細については、[デベロッパーマニュアル](https://experienceleague.adobe.com/ja/docs/learning-manager/using/integration/developer-manual)を参照してください。
 
 1. **アプリケーションの登録** 統合管理者は、リダイレクトURLとスコープ`learner:read`および`learner:write`を使用して、Adobe Learning Manager (*Integration Admin → Applications → Register*)にアプリケーションを作成します。 `learner:write`は、パーソナライズされた学習パスの保存など、学習者のデータを変更するアクションに必要です。 `client_id`と`client_secret`に注意してください。
 2. **学習者にログインを依頼します。**
