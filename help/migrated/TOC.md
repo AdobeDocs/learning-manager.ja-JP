@@ -3,9 +3,9 @@ user-guide-title: Adobe Learning Manager ガイド
 breadcrumb-title: Learning Manager
 user-guide-description: Adobe Learning Manager のドキュメント
 nudge: true
-source-git-commit: a5927951997c5901a39d8c8c040d9996eca4435f
+source-git-commit: 4eebb1521dcc68588d33c9ed4e73b60566b058d7
 workflow-type: tm+mt
-source-wordcount: '1948'
+source-wordcount: '1952'
 ht-degree: 31%
 ---
 
@@ -179,6 +179,7 @@ ht-degree: 31%
   * [移行マニュアル](integration-admin/feature-summary/migration-manual.md)
   * [ALM-Workfrontのキャンセル/アップデートトリガー](integration-admin/feature-summary/alm-workfront-cancellation.md)
   * [Adobe Connectのレコードビューを使用した出席の追跡](integration-admin/feature-summary/track-attendance-through-adobe-connect.md)
+  * [ALMのAgent2Agentサポート](integration-admin/feature-summary/a2a-support.md)
   * Learning Manager コネクター {#connectors}
     * [コネクターの概要](integration-admin/feature-summary/connectors.md)
     * [ADFS コネクター](integration-admin/feature-summary/adfs-connector.md)
