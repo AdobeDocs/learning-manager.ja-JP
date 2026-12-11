@@ -1,13 +1,12 @@
 ---
 source-git-commit: 1fa0c183744117c134d3194c24fd306f98e97e1a
 workflow-type: tm+mt
-source-wordcount: '172'
+source-wordcount: '171'
 ht-degree: 0%
-
 ---
 # MITライセンス
 
-© Copyright 2021 Adobe。 All rights reserved.
+© Copyright 2021 Adobe。 .
 
 本ソフトウェアおよび関連するドキュメンテーションファイル（以下「本ソフトウェア」という）のコピーを取得するすべての人に対し、本ソフトウェアの使用、コピー、変更、マージ、公開、配布、サブライセンス、および/または販売の権利を含むがこれに限定されない、本ソフトウェアの制限のない取引、および本ソフトウェアの複製物を取得する人に対する以下の条件に従った許可を無料で付与します。
 
