@@ -134,7 +134,7 @@ OAuth範囲は、アカウントの役割ではなく、アプリケーション
 5. 既存のグループを変更する前に、現在の状態、編集可能性、直接包含、および継承されたメンバーシップを確認します。 実効メンバーリストに表示されるユーザーは、直接含める必要はありません。
 6. ディレクトリ、人事統合、CSVの読み込み、またはその他の管理者プロセスによってユーザー属性が制御されている場合は、その所有者と変更を調整します。 属性を変更すると、自動生成されたグループと、その属性に依存するグループに影響することがあります。
 
-サポートされているUIの包含と除外のワークフローについては、[Adobe Learning Managerのユーザーグループ](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/user-management/user-group)を参照してください。
+サポートされているUIの包含と除外のワークフローについては、[Adobe Learning Managerのユーザーグループ](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/user-management/user-group)を参照してください。
 
 ### アプリケーションの登録
 
@@ -1703,11 +1703,11 @@ null以外の簡潔な文字列値を使用します。 その他の値は文字
 | [EU Swagger APIリファレンス](https://learningmanagereu.adobe.com/docs/primeapi/v2/) | EU口座の地域参照エントリポイント |
 | [APAC Swagger APIリファレンス](https://learningmanagerapac.adobe.com/docs/primeapi/v2/) | APACアカウントの地域参照エントリポイント |
 | [フランスSwagger APIリファレンス](https://learningmanagerfr.adobe.com/docs/primeapi/v2/) | フランス勘定の地域参照エントリポイント |
-| [Adobe Learning Managerデベロッパーマニュアル](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual) | OAuthアプリケーションの登録とv2 APIの一般的な概念 |
-| [Adobe Learning Managerのユーザーグループ](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/user-management/user-group) | 管理者グループのセットアップ、包含/除外ルール、編集、メンバー、および削除 |
-| [カタログ](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/catalogs) | カタログの設定、有効化、グループ共有 |
-| [アナウンス](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/announcements) | 推奨オーディエンスと公開/スケジュール |
-| [ユーザーグループメンバーシップの非同期パブリックAPI](https://experienceleague.adobe.com/en/docs/learning-manager/using/api-changes/api-changes-alm#asynchronous-public-apis-for-user-group-membership) | パブリック非同期要求と関連付けのガイダンス |
-| [ユーザーグループメンバーシップを追加および削除するためのWebhook](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/webhooks/webhooks#webhooks-for-adding-and-removing-user-group-membership) | 完了イベント、コールバックの例、および統合管理者の設定 |
+| [Adobe Learning Managerデベロッパーマニュアル](https://experienceleague.adobe.com/ja/docs/learning-manager/using/integration/developer-manual) | OAuthアプリケーションの登録とv2 APIの一般的な概念 |
+| [Adobe Learning Managerのユーザーグループ](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/user-management/user-group) | 管理者グループのセットアップ、包含/除外ルール、編集、メンバー、および削除 |
+| [カタログ](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/catalogs) | カタログの設定、有効化、グループ共有 |
+| [アナウンス](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/announcements) | 推奨オーディエンスと公開/スケジュール |
+| [ユーザーグループメンバーシップの非同期パブリックAPI](https://experienceleague.adobe.com/ja/docs/learning-manager/using/api-changes/api-changes-alm#asynchronous-public-apis-for-user-group-membership) | パブリック非同期要求と関連付けのガイダンス |
+| [ユーザーグループメンバーシップを追加および削除するためのWebhook](https://experienceleague.adobe.com/ja/docs/learning-manager/using/integration/webhooks/webhooks#webhooks-for-adding-and-removing-user-group-membership) | 完了イベント、コールバックの例、および統合管理者の設定 |
 
 アカウントに割り当てられた地域ホストを使用して、承認およびAPI要求を行います。 リクエストURL、カール、レスポンスまたはwebhookレコードを共有する前に、トークンと個人情報を墨消しします。 本番環境を使用する前に、承認されたテスト・レコードを使用して変更をテストします。

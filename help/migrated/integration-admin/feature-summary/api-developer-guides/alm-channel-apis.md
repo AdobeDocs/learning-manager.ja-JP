@@ -124,7 +124,7 @@ APIリファレンスでは、各学習者操作に対する&#x200B;**15件の�
 
 1. 管理者インターフェイスで、**チャネル設定**&#x200B;を選択し、チャネル機能を有効にします。
 2. [**チャネル**]タブで、[**チャネルの追加**]を選択します。 チャネルの名前と説明を入力し、**Webページ**&#x200B;または&#x200B;**Confluenceページ**&#x200B;を選択して、ソースURLを入力します。
-3. Confluence Cloudコンテンツの場合は、[チャネルの作成](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/create-channels)で説明されているソース認証の設定を完了します。 APIの例や共有ログからソース認証の詳細を除外します。
+3. Confluence Cloudコンテンツの場合は、[チャネルの作成](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/create-channels)で説明されているソース認証の設定を完了します。 APIの例や共有ログからソース認証の詳細を除外します。
 4. 目的のチャネルに対して&#x200B;**学習者に表示**&#x200B;を設定します。 **同期の自動設定**&#x200B;は個別に行います。学習者の表示と自動同期の設定は異なります。
 5. **今すぐテスト**&#x200B;を使用して、構成されたソースからビデオが生成されることを確認し、チャンネルを作成または保存します。
 6. 必要に応じて、[**詳細設定を表示**]でチャネルテーマの色、クロールの頻度、およびクロールの深度を構成します。 UIでは、最大クロール深度2がサポートされます。これはソースクロールの設定であり、APIインクルード深度ではありません。
@@ -1659,9 +1659,9 @@ GET https://learningmanager.adobe.com/primeapi/v2/channels/410/comments?boardId=
 
 ## その他のリソース
 
-- [Adobe Learning Managerデベロッパーマニュアル](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)
-- [管理者としてチャンネルを作成する](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/create-channels)
-- [学習者としてチャネルを見つけて関与する](https://experienceleague.adobe.com/en/docs/learning-manager/using/learner/discover-and-engage-with-channels)
+- [Adobe Learning Managerデベロッパーマニュアル](https://experienceleague.adobe.com/ja/docs/learning-manager/using/integration/developer-manual)
+- [管理者としてチャンネルを作成する](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/create-channels)
+- [学習者としてチャネルを見つけて関与する](https://experienceleague.adobe.com/ja/docs/learning-manager/using/learner/discover-and-engage-with-channels)
 - [米国Swagger APIリファレンス](https://learningmanager.adobe.com/docs/primeapi/v2/)
 - [EU Swagger APIリファレンス](https://learningmanagereu.adobe.com/docs/primeapi/v2/)
 - [APAC Swagger APIリファレンス](https://learningmanagerapac.adobe.com/docs/primeapi/v2/)

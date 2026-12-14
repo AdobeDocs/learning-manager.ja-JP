@@ -104,7 +104,7 @@ Adobe Learning Managerのワークフローで、オフィスと店舗の管理�
 | 管理者と統合所有者 | ストアの値とユーザーデータを所有するUI、CSV読み込み、またはコネクターを指定します | 後で読み込むと、アプリケーションで読み込んだデータに影響する可能性があります。 その所有者と変更を調整します。 |
 | 作成者 | Managed Officeの設定または権限の上書きなし | コンテンツオーサリング権限では、これらの操作は許可されません。 |
 
-文書化されたUI手順については、[アクティブフィールド](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/user-management/active-fields)および[Adobe Learning Managerにユーザーを追加](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/user-management/add-users-user-groups)を参照してください。
+文書化されたUI手順については、[アクティブフィールド](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/user-management/active-fields)および[Adobe Learning Managerにユーザーを追加](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/user-management/add-users-user-groups)を参照してください。
 
 ### 管理を有効にする前に、ストアフィールドを計画します
 
@@ -1247,13 +1247,13 @@ Officeメンバーシップと直接レポートは、このワークフロー�
 
 ## その他のリソース
 
-- [Adobe Learning Managerデベロッパーマニュアル](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)
+- [Adobe Learning Managerデベロッパーマニュアル](https://experienceleague.adobe.com/ja/docs/learning-manager/using/integration/developer-manual)
 - [Managed Office APIs in the US reference](https://learningmanager.adobe.com/docs/primeapi/v2/#!/managed_office)
 - [米国Swagger APIリファレンス](https://learningmanager.adobe.com/docs/primeapi/v2/)
 - [EU Swagger APIリファレンス](https://learningmanagereu.adobe.com/docs/primeapi/v2/)
 - [APAC Swagger APIリファレンス](https://learningmanagerapac.adobe.com/docs/primeapi/v2/)
 - [フランスのSwagger APIリファレンス](https://learningmanagerfr.adobe.com/docs/primeapi/v2/)
-- [アクティブフィールドの設定](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/user-management/active-fields)
-- [ユーザーの追加とユーザーロールの管理](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/user-management/add-users-user-groups)
+- [アクティブフィールドの設定](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/user-management/active-fields)
+- [ユーザーの追加とユーザーロールの管理](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/user-management/add-users-user-groups)
 
 アカウント地域のAPIリファレンスを使用し、承認されたテストデータで変更をテストし、結果のオフィスと役割を確認した後、運用ユーザーにワークフローを適用します。

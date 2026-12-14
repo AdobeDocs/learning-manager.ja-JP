@@ -1453,5 +1453,5 @@ APIリファレンスには、決定ルールに関する記述はありませ�
 - Swagger APIリファレンス、EU: [learningmanagereu.adobe.com](https://learningmanagereu.adobe.com/docs/primeapi/v2/)
 - Swagger APIリファレンス、APAC: [learningmanagerapac.adobe.com](https://learningmanagerapac.adobe.com/docs/primeapi/v2/)
 - Swagger APIリファレンス、フランス： [learningmanagerfr.adobe.com](https://learningmanagerfr.adobe.com/docs/primeapi/v2/)
-- [Learning Managerデベロッパーマニュアル](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)
+- [Learning Managerデベロッパーマニュアル](https://experienceleague.adobe.com/ja/docs/learning-manager/using/integration/developer-manual)
 - 関連ガイド： ALMバッジAPIsデベロッパーガイド、ALMカタログAPIsデベロッパーガイド、およびALMユーザーAPIsデベロッパーガイド。

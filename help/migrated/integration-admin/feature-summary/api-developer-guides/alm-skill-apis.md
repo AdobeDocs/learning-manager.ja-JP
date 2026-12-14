@@ -1411,11 +1411,11 @@ APIで、見つからないレコードが`code` `OBJECT_DOESNT_EXIST`のHTTP 40
 
 次のAdobe Learning Managerリソースを使用して、引き続き連携を構築してください。
 
-- [デベロッパーマニュアル：認証、APIモデル、パラメーター、および例](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)。
+- [デベロッパーマニュアル：認証、APIモデル、パラメーター、および例](https://experienceleague.adobe.com/ja/docs/learning-manager/using/integration/developer-manual)。
 - [地域ごとのSwagger API参照](#test-in-the-swagger-api-reference)。 アプリケーションに一致するロールを選択します。
-- [スキルとレベルの作成と変更](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/skills-levels)。
-- [学習者のスキルとレベル](https://experienceleague.adobe.com/en/docs/learning-manager/using/learner/skills-levels)。
-- [外部ソースからスキルをインポート](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/import-skills-external-sources)。
-- [コースを完了した後、スキルを取得できません](https://experienceleague.adobe.com/en/docs/learning-manager/using/knowledge-base/skill-not-achieved)。
+- [スキルとレベルの作成と変更](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/skills-levels)。
+- [学習者のスキルとレベル](https://experienceleague.adobe.com/ja/docs/learning-manager/using/learner/skills-levels)。
+- [外部ソースからスキルをインポート](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/import-skills-external-sources)。
+- [コースを完了した後、スキルを取得できません](https://experienceleague.adobe.com/ja/docs/learning-manager/using/knowledge-base/skill-not-achieved)。
 
 永続的なエラーが発生する場合は、エンドポイント、影響を受けるアカウントIDとレコードID、返答のステータス、墨消しされたエラーの詳細をAdobe Learning Managerサポートに連絡してください。 アクセストークンやクライアントシークレットを含めないでください。

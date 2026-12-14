@@ -4719,17 +4719,17 @@ LOリストとクエリの既定値は`course`です。 `learningProgram`を明�
 - [EU Swagger APIリファレンス](https://learningmanagereu.adobe.com/docs/primeapi/v2/)
 - [APAC Swagger APIリファレンス](https://learningmanagerapac.adobe.com/docs/primeapi/v2/)
 - [フランスのSwagger APIリファレンス](https://learningmanagerfr.adobe.com/docs/primeapi/v2/)
-- [アプリケーションデベロッパーマニュアル](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)
+- [アプリケーションデベロッパーマニュアル](https://experienceleague.adobe.com/ja/docs/learning-manager/using/integration/developer-manual)
 
 アカウントに割り当てられた地域ホストを使用して、承認およびAPI要求を行います。 参照で必要なロールを選択し、新しいワークフローを追加する前に、正確な操作、モデル、および許可された値を確認します。
 
 ### 製品の設定と学習者のエクスペリエンス
 
-- [コースの作成、変更、公開](https://experienceleague.adobe.com/en/docs/learning-manager/using/authors/courses)
-- [コースインスタンスの作成、学習者の登録、フィードバックの設定](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/courses)
-- [資格認定の作成と管理](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/certifications)
-- [カタログと共有の管理](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/catalogs)
-- [学習者コース、インスタンスの切り替えと評価](https://experienceleague.adobe.com/en/docs/learning-manager/using/learner/courses)
-- [再利用可能なL1フィードバックフォームの設定](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/l1-feedback-form)
+- [コースの作成、変更、公開](https://experienceleague.adobe.com/ja/docs/learning-manager/using/authors/courses)
+- [コースインスタンスの作成、学習者の登録、フィードバックの設定](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/courses)
+- [資格認定の作成と管理](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/certifications)
+- [カタログと共有の管理](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/catalogs)
+- [学習者コース、インスタンスの切り替えと評価](https://experienceleague.adobe.com/ja/docs/learning-manager/using/learner/courses)
+- [再利用可能なL1フィードバックフォームの設定](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/l1-feedback-form)
 
 これらの製品ページでは、UIの設定とサポートされているエクスペリエンスについて説明します。 メソッド、許可、書き込み可能なフィールド、要求パラメーターをAPI操作に追加することはありません。 これらのエクスペリエンスをアプリケーションに接続する場合は、このガイドのエンドポイントおよび役割固有の要求ルールを使用してください。

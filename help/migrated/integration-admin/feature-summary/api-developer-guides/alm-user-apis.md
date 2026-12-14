@@ -3708,11 +3708,11 @@ API参照によってオプションとマークされていますが、学習�
 
 次のAdobe Learning Managerリソースを使用して、引き続き連携を構築してください。
 
-- [デベロッパーマニュアル：認証、APIモデル、パラメーター、および例](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)。
+- [デベロッパーマニュアル：認証、APIモデル、パラメーター、および例](https://experienceleague.adobe.com/ja/docs/learning-manager/using/integration/developer-manual)。
 - [地域ごとのSwagger API参照](#test-in-the-swagger-api-reference)。 アプリケーションに一致するロールを選択します。
-- [ユーザーの追加と管理](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/user-management/add-users-user-groups)。
-- [カタログと共有を設定します](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/catalogs)。
-- [コースを作成し、インスタンスを構成します](https://experienceleague.adobe.com/en/docs/learning-manager/using/authors/courses)。
-- [ゲーミフィケーションの設定](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/gamification)。
+- [ユーザーの追加と管理](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/user-management/add-users-user-groups)。
+- [カタログと共有を設定します](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/catalogs)。
+- [コースを作成し、インスタンスを構成します](https://experienceleague.adobe.com/ja/docs/learning-manager/using/authors/courses)。
+- [ゲーミフィケーションの設定](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/gamification)。
 
 永続的なエラーが発生する場合は、Adobe Learning Managerサポートに連絡して、エンドポイント、影響を受けるアカウント/レコードID、返答のステータス、墨消しされたエラーの詳細を確認してください。 アクセストークンやクライアントシークレットを含めないでください。

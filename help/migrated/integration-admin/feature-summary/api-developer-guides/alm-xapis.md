@@ -165,7 +165,7 @@ IRIは1つの論理アクティビティを識別し、関連するモジュー�
 
 オプションの`result.response`、記述的なメタデータ、およびカスタム拡張は、専用のトランスクリプト列としてレンダリングされない場合でも、取得されたステートメントで役立ちます。 すべてのカスタムキーが個別のALM UIまたはレポート列になることを約束しないでください。
 
-製品のセットアップとレポートのワークフローについては、[xAPI in Learning Manager](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/xapi)を参照してください。
+製品のセットアップとレポートのワークフローについては、[xAPI in Learning Manager](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/xapi)を参照してください。
 
 ## 認証、リージョンおよび要求ヘッダー
 
@@ -2579,9 +2579,9 @@ ALM State要求にはUUIDが必要です。 個別のドキュメントごとに
 
 ## その他のリソース
 
-- [ALM xAPIのセットアップとレポート](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/xapi)。
+- [ALM xAPIのセットアップとレポート](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/xapi)。
 - このガイドで説明されているALM固有の状態UUID/更新ルールを使用した[状態とアクティビティプロファイルの概念](https://xapi.com/blog/deep-dive-state-activity/)。
-- [ALMデベロッパーマニュアル](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual) （アプリケーション登録および個別のv2 APIファミリー用）。
+- [ALMデベロッパーマニュアル](https://experienceleague.adobe.com/ja/docs/learning-manager/using/integration/developer-manual) （アプリケーション登録および個別のv2 APIファミリー用）。
 - [xAPI.com](https://xapi.com/)および[開発者の概要](https://xapi.com/developer-overview/)。
 - [ステートメント101](https://xapi.com/statements-101/)。
 - [アクティビティ定義](https://xapi.com/deep-dive-activity/)。

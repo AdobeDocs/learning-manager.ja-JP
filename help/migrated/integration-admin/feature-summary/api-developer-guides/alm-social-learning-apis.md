@@ -6568,7 +6568,7 @@ HTTPの状態、タイトル、および`source.info`が存在する場合はそ
 
 ## その他のリソース
 
-- [デベロッパーマニュアル](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)
-- [管理者のソーシャル学習設定とモデレート](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/social-learning-configurations-as-an-admin)
-- [ソーシャル学習学習者エクスペリエンス](https://experienceleague.adobe.com/en/docs/learning-manager/using/learner/social-learning-web-user)
+- [デベロッパーマニュアル](https://experienceleague.adobe.com/ja/docs/learning-manager/using/integration/developer-manual)
+- [管理者のソーシャル学習設定とモデレート](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/social-learning-configurations-as-an-admin)
+- [ソーシャル学習学習者エクスペリエンス](https://experienceleague.adobe.com/ja/docs/learning-manager/using/learner/social-learning-web-user)
 - [アカウント領域APIの参照を選択](#api-reference)

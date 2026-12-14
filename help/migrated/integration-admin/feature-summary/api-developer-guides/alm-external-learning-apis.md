@@ -1433,7 +1433,7 @@ GET /externalLearningSettingsを読み取ります。 フィールドIDはcoreFi
 ## &#x200B;17. その他のリソース
 
 - [米国、EU、またはAPAC Swagger API参照を選択してください](#test-in-the-swagger-api-reference)。
-- [Adobe Learning Managerデベロッパーマニュアル](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)。
-- [Adobe Learning Managerユーザーガイド](https://experienceleague.adobe.com/en/docs/learning-manager/using/user-guide)。
+- [Adobe Learning Managerデベロッパーマニュアル](https://experienceleague.adobe.com/ja/docs/learning-manager/using/integration/developer-manual)。
+- [Adobe Learning Managerユーザーガイド](https://experienceleague.adobe.com/ja/docs/learning-manager/using/user-guide)。
 
 アカウントに割り当てられたホストの地域参照を使用します。 「役割」を選択すると、アプリケーションの権限ではなく、APIビューが変更されます。 トークンや個人データを共有リクエストのURL、Curl、応答例から排除します。

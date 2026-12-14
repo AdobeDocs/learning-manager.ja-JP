@@ -127,7 +127,7 @@ GET https://learningmanager.adobe.com/primeapi/v2/learningObjects?filter.loTypes
 
 ### 推奨エクスペリエンスの設定
 
-アカウントの設定ワークフローについては、[Adobe Learning ManagerのRecommendations](https://experienceleague.adobe.com/en/docs/learning-manager/using/introduction/recommendations-adobe-learning-manager)を参照してください。
+アカウントの設定ワークフローについては、[Adobe Learning ManagerのRecommendations](https://experienceleague.adobe.com/ja/docs/learning-manager/using/introduction/recommendations-adobe-learning-manager)を参照してください。
 
 1. **管理者：**&#x200B;管理アプリでRecommendationsを開きます。 該当する場合は、アップグレードして続行ワークフローを使用し、アカウントに必要な製品、役割、レベルの基準を設定します。
 2. **管理者：**&#x200B;目的の基準値を追加し、それらのアクティブなステータスを確認します。 ドキュメントに記載されている製品のセットアップは、2つ以上の製品で始まります。 これは、有効なファミリーごとに1つ以上の選択肢があるという学習者のPOST要件とは異なります。ロール値については、アカウントのロール基準の設定ワークフローに従います。
@@ -2012,9 +2012,9 @@ PATCHにレベルを指定しない場合は、保存されているレベルが
 
 | リソース | カバーされる内容 |
 | --- | --- |
-| [Adobe Learning Managerデベロッパーマニュアル](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual) | アプリケーション登録、OAuth権限、API規則、および一般的なデベロッパーワークフロー |
-| [Adobe Learning ManagerのRecommendations](https://experienceleague.adobe.com/en/docs/learning-manager/using/introduction/recommendations-adobe-learning-manager) | 管理者設定、データ準備、公開、作成者マッピング、学習者推奨ワークフロー |
-| [AIベースの推奨事項の概要](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/ai-based-recommendations) | AI推奨エクスペリエンスの背景。このガイドの基準ベースのワークフローには適切なアカウント設定を使用してください |
+| [Adobe Learning Managerデベロッパーマニュアル](https://experienceleague.adobe.com/ja/docs/learning-manager/using/integration/developer-manual) | アプリケーション登録、OAuth権限、API規則、および一般的なデベロッパーワークフロー |
+| [Adobe Learning ManagerのRecommendations](https://experienceleague.adobe.com/ja/docs/learning-manager/using/introduction/recommendations-adobe-learning-manager) | 管理者設定、データ準備、公開、作成者マッピング、学習者推奨ワークフロー |
+| [AIベースの推奨事項の概要](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/ai-based-recommendations) | AI推奨エクスペリエンスの背景。このガイドの基準ベースのワークフローには適切なアカウント設定を使用してください |
 | [US Swagger APIリファレンス](https://learningmanager.adobe.com/docs/primeapi/v2/) | これら8つの操作について「学習者」を選択します。米国ホストは、そのリージョンに割り当てられたアカウントにのみ使用します。 |
 | [EU Swagger APIリファレンス](https://learningmanagereu.adobe.com/docs/primeapi/v2/) | EUアカウントの地域ロールセレクターとエンドポイント参照 |
 | [APAC Swagger APIリファレンス](https://learningmanagerapac.adobe.com/docs/primeapi/v2/) | APACアカウントの地域のロールセレクターとエンドポイント参照 |

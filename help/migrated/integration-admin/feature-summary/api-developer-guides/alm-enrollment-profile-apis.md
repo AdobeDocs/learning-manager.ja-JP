@@ -1404,9 +1404,9 @@ Authorization: Bearer <admin-read-token>
 
 ## その他のリソース
 
-- [Adobe Learning Managerデベロッパーマニュアル](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual)
-- [外部登録プロファイルを含むユーザーの追加と管理](https://experienceleague.adobe.com/en/docs/learning-manager/using/admin/user-management/add-users-user-groups)
-- [社外ユーザー登録の競合の解決](https://experienceleague.adobe.com/en/docs/learning-manager/using/knowledge-base/register-issue-external-user)
+- [Adobe Learning Managerデベロッパーマニュアル](https://experienceleague.adobe.com/ja/docs/learning-manager/using/integration/developer-manual)
+- [外部登録プロファイルを含むユーザーの追加と管理](https://experienceleague.adobe.com/ja/docs/learning-manager/using/admin/user-management/add-users-user-groups)
+- [社外ユーザー登録の競合の解決](https://experienceleague.adobe.com/ja/docs/learning-manager/using/knowledge-base/register-issue-external-user)
 - [地域のSwagger API参照を選択し、操作をテストします](#test-in-the-swagger-api-reference)
 
 プロファイルとメンバーシップのタスクには管理者の外部ユーザー設定を使用し、OAuth認可とトークンには統合管理者のアプリケーション設定を使用します。 追加のユーザー管理操作については、個別のユーザーAPI参照を使用してください。これらのプロファイルエンドポイントは、そのパラメーターまたは権限を継承しないと想定しないでください。
