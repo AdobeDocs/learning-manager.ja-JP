@@ -7,9 +7,9 @@ exl-id: ae9251b6-5326-42c2-881e-2ab3393d9e17
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: 20a0924f2fb9abe907806aae75fc4da118c33c84
+source-git-commit: 3c6d3dec8801036d695bd80f9d862fbc79213b65
 workflow-type: tm+mt
-source-wordcount: '40487'
+source-wordcount: '40498'
 ht-degree: 55%
 ---
 # Adobe Learning Managerリリースノート
@@ -161,9 +161,9 @@ Live Hubでは、最大5,000人の出席者によるセッション、多言語�
 
 **ローカライズされたLive Hubインターフェイスおよびレコーディングプレーヤー**: Live Hubでは、Adobe Learning Manager用に選択された言語で、同じ18の言語をサポートするインターフェイスが表示されるようになりました。 録音プレーヤーは、コース言語に基づいてローカライズされます。
 
-**コースと学習パスのバッジ情報：**&#x200B;作成者がコースまたは学習パスを追加すると、ウィンドウには既存のコースと学習パスがバッジ情報、公開ステータス、コース形式と共に一覧表示されます。
+**コースおよび学習パスのタイル情報：**&#x200B;作成者がコースまたは学習パスを追加すると、ウィンドウには既存のコースと学習パスが、タイル情報、公開ステータス、およびセルフペース、バーチャル、教室、ミックス済みなどのコース形式と共に一覧表示されます。
 
-[詳細情報](/help/migrated/authors/feature-summary/create-learning-path.md)
+[詳細情報](/help/migrated/authors/feature-summary/create-learning-path.md)手順24を参照してください。
 
 **セルフ登録プロファイルのログインなしのページURL:**&#x200B;各セルフ登録プロファイルには、Experience Builderに組み込まれている、共有可能なログインなしのメニューURLを設定できます。 そのURLから&#x200B;**新規登録**&#x200B;を選択したユーザーは、所属するプロファイルに追加されます。
 

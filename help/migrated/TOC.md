@@ -3,10 +3,10 @@ user-guide-title: Adobe Learning Manager ガイド
 breadcrumb-title: Learning Manager
 user-guide-description: Adobe Learning Manager のドキュメント
 nudge: true
-source-git-commit: 4eebb1521dcc68588d33c9ed4e73b60566b058d7
+source-git-commit: 934290904658ed253471222d2625873bc88d8bb5
 workflow-type: tm+mt
-source-wordcount: '1952'
-ht-degree: 31%
+source-wordcount: '2003'
+ht-degree: 30%
 ---
 
 # Adobe学習マネージャーユーザーガイド {#using}
@@ -175,6 +175,21 @@ ht-degree: 31%
 * 統合管理者 {#integration}
   * [ALM MCPサーバーの設定](/help/migrated/integration-admin/feature-summary/configure-alm-mcp-server.md)
   * [アプリケーションデベロッパーマニュアル](/help/migrated/integration-admin/feature-summary/developer-manual.md)
+  * APIデベロッパーガイド {#api-dev-guides}
+    * [ALMバッジAPI](/help/migrated/integration-admin/feature-summary/api-developer-guides/alm-badge-apis.md)
+    * [ALMカタログAPI](/help/migrated/integration-admin/feature-summary/api-developer-guides/alm-catalog-apis.md)
+    * [ALMチャネルAPI](/help/migrated/integration-admin/feature-summary/api-developer-guides/alm-channel-apis.md)
+    * [ALM登録プロファイルAPI](/help/migrated/integration-admin/feature-summary/api-developer-guides/alm-enrollment-profile-apis.md)
+    * [ALM外部学習API](/help/migrated/integration-admin/feature-summary/api-developer-guides/alm-external-learning-apis.md)
+    * [ALM学習オブジェクトAPI](/help/migrated/integration-admin/feature-summary/api-developer-guides/alm-learning-object-apis.md)
+    * [ALM管理対象のオフィスAPI](/help/migrated/integration-admin/feature-summary/api-developer-guides/alm-managed-office-apis.md)
+    * [ALMその他のAPI](/help/migrated/integration-admin/feature-summary/api-developer-guides/alm-misc-apis.md)
+    * [ALM推奨基準API](/help/migrated/integration-admin/feature-summary/api-developer-guides/alm-recommendation-criteria-apis.md)
+    * [ALMスキルAPI](/help/migrated/integration-admin/feature-summary/api-developer-guides/alm-skill-apis.md)
+    * [ALMソーシャル学習API](/help/migrated/integration-admin/feature-summary/api-developer-guides/alm-social-learning-apis.md)
+    * [ALMユーザーAPI](/help/migrated/integration-admin/feature-summary/api-developer-guides/alm-user-apis.md)
+    * [ALMユーザーグループAPI](/help/migrated/integration-admin/feature-summary/api-developer-guides/alm-user-group-apis.md)
+    * [ALM xAPI](/help/migrated/integration-admin/feature-summary/api-developer-guides/alm-xapis.md)
   * [iFrameを使用した学習者アシスタントの統合](/help/migrated/integration-admin/feature-summary/learner-assistant-integration-embed-iframe.md)
   * [移行マニュアル](integration-admin/feature-summary/migration-manual.md)
   * [ALM-Workfrontのキャンセル/アップデートトリガー](integration-admin/feature-summary/alm-workfront-cancellation.md)
