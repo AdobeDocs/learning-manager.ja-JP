@@ -3,7 +3,7 @@ description: 作成者が作成者アプリで学習パスを作成する方法�
 jcr-language: en_us
 title: LPオーサリングUI
 exl-id: 5b957eb9-c1ed-4d9a-adee-a886f96977dc
-source-git-commit: 50de25139d7095c930f785bcb8fb6ac2c0b68774
+source-git-commit: bd2dd26307914a7e3317c8e8ba859a8a3d40503d
 workflow-type: tm+mt
 source-wordcount: '581'
 ht-degree: 0%
@@ -38,7 +38,7 @@ ht-degree: 0%
 
    >[!NOTE]
    >
-   > 保存する前の任意の時点で、[**新しい言語の追加**]タブを選択し、一覧から言語を選択して、[**保存**]を選択すると、新しい言語を追加できます。 デフォルトの言語は英語です。
+   >保存する前の任意の時点で、[**新しい言語の追加**]タブを選択し、一覧から言語を選択して、[**保存**]を選択すると、新しい言語を追加できます。 デフォルトの言語は英語です。
 
    ![](assets/lp_auth2.png)
 

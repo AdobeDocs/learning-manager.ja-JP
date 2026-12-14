@@ -7,9 +7,9 @@ exl-id: ae9251b6-5326-42c2-881e-2ab3393d9e17
 product_v2:
   - id: ed12e5b7-96e3-45e7-a17f-de222065ebcb
     internal-label: Learning Manager
-source-git-commit: 20a0924f2fb9abe907806aae75fc4da118c33c84
+source-git-commit: 3c6d3dec8801036d695bd80f9d862fbc79213b65
 workflow-type: tm+mt
-source-wordcount: '40487'
+source-wordcount: '40498'
 ht-degree: 55%
 ---
 # Adobe Learning Managerリリースノート
@@ -20,7 +20,7 @@ ht-degree: 55%
   <tr>
    <td><img src="assets/cp-prime-appicon-88x84.png"></td>
    <td>
-    <p><a href="https://business.adobe.com/jp/products/learning-manager/adobe-learning-manager.html">Adobe Learning Manager</a> was launched in August 2015. As part of our continuous improvement efforts to enhance the product, we have been rolling out regular updates. Read on to know the features enhanced/issues fixed in update releases.<br></p></td>
+    <p><a href="https://business.adobe.com/products/learning-manager/adobe-learning-manager.html">Adobe Learning Manager</a> was launched in August 2015. As part of our continuous improvement efforts to enhance the product, we have been rolling out regular updates. Read on to know the features enhanced/issues fixed in update releases.<br></p></td>
   </tr>
  </tbody>
 </table>
@@ -161,9 +161,9 @@ Live Hubでは、最大5,000人の出席者によるセッション、多言語�
 
 **ローカライズされたLive Hubインターフェイスおよびレコーディングプレーヤー**: Live Hubでは、Adobe Learning Manager用に選択された言語で、同じ18の言語をサポートするインターフェイスが表示されるようになりました。 録音プレーヤーは、コース言語に基づいてローカライズされます。
 
-**コースと学習パスのバッジ情報：**&#x200B;作成者がコースまたは学習パスを追加すると、ウィンドウには既存のコースと学習パスがバッジ情報、公開ステータス、コース形式と共に一覧表示されます。
+**コースおよび学習パスのタイル情報：**&#x200B;作成者がコースまたは学習パスを追加すると、ウィンドウには既存のコースと学習パスが、タイル情報、公開ステータス、およびセルフペース、バーチャル、教室、ミックス済みなどのコース形式と共に一覧表示されます。
 
-[詳細情報](/help/migrated/authors/feature-summary/create-learning-path.md)
+[詳細情報](/help/migrated/authors/feature-summary/create-learning-path.md)手順24を参照してください。
 
 **セルフ登録プロファイルのログインなしのページURL:**&#x200B;各セルフ登録プロファイルには、Experience Builderに組み込まれている、共有可能なログインなしのメニューURLを設定できます。 そのURLから&#x200B;**新規登録**&#x200B;を選択したユーザーは、所属するプロファイルに追加されます。
 
@@ -444,7 +444,7 @@ Insights Agentに2つの拡張機能が追加されました。 以下の 2 つ�
 
 ## API
 
-* **学習目標のカタログアクセスのAPI:**&#x200B;学習目標のカタログアクセスAPIを使用すると、割り当てられたカタログを通じて学習者が1つ以上の学習目標に直接アクセスできるかどうかを判断できます。 応答を使用して、登録関連のUI要素を制御します。 例えば、カタログへの直接アクセスが確認された場合にのみ「登録」オプションが表示され、学習者はカタログアクセスに関係なくコースページを表示できます。
+* **学習目標のカタログアクセスのAPI:**学習目標のカタログアクセスAPIを使用すると、割り当てられたカタログを通じて学習者が1つ以上の学習目標に直接アクセスできるかどうかを判断できます。 応答を使用して、登録関連のUI要素を制御します。 例えば、カタログへの直接アクセスが確認された場合にのみ「登録」オプションが表示され、学習者はカタログアクセスに関係なくコースページを表示できます。
 詳細情報。
 
 * **管理者監査追跡レポートのジョブAPI:**&#x200B;このAPIは、監査追跡レポートジョブを操作するために使用され、指定した日付範囲と設定の種類のセットについて構成変更監査追跡レポートを生成するジョブを作成します。
@@ -701,7 +701,7 @@ UIロケールが英語以外の言語に設定されている場合、「教室
 4. 左側のナビゲーションパネルで「学習者」に移動します。
    ![](assets/instructor-send-email1.png)
 5. 学習者のリストから学習者を選択します。
-6. 右上の「**アクション**」ドロップダウンリストを開くと、グレー表示されたオプションを含め、その他のオプションが表示されます。 **全員に電子メールを送信**&#x200B;は、オプションの1つです。
+6. 右上の「**アクション**」ドロップダウンリストを開くと、グレー表示されたオプションを含め、その他のオプションが表示されます。 **全員に電子メールを送信**は、オプションの1つです。
    ![](assets/instructor-send-email2.png)
 
 **削除されたユーザーの自動消去：**&#x200B;削除されたユーザーの自動消去は、削除に必要な最小期間として1年に設定されました。 この機能は、日数にも対応するように強化されました。 管理者はカスタマーサクセスマネージャーに連絡してこの変更をリクエストし、バックエンドから変更してもらうことができます。
@@ -1074,7 +1074,7 @@ Fluidicプレーヤーの詳細については、この[記事](/help/migrated/l
 
 * コンテンツモジュールが新しいバージョンに更新された後、コースを完了した学習者がコースを再び参照すると白い画面が表示される問題を修正しました。
 
-さらに、Adobe Learning Managerに対する今後の変更の詳細については、この[記事](https://experienceleague.adobe.com/ja/docs/learning-manager/using/introduction/upcoming-changes-in-adobe-learning-manager)を参照してください。
+さらに、Adobe Learning Managerに対する今後の変更の詳細については、この[記事](https://experienceleague.adobe.com/en/docs/learning-manager/using/introduction/upcoming-changes-in-adobe-learning-manager)を参照してください。
 
 +++
 
@@ -2554,7 +2554,7 @@ Learning Manager は、Learning Manager がサポートするリンク／URL を
 
 学習者は社外の資格認定を開いてアセット（pdf、テキスト、画像ファイルなど）をアップロードできます。
 
-詳細については、[***社外の証明書にアセットをアップロード***](../learners/feature-summary/ipad-android-tablet-users.md#externalcert)&#x200B;を参照してください&#x200B;**&#x200B;**
+詳細については、[***社外の証明書にアセットをアップロード***](../learners/feature-summary/ipad-android-tablet-users.md#externalcert)&#x200B;を参照してください****
 
 ### このリリースで修正された問題 {#issuesfixedinthisrelease}
 
@@ -2591,7 +2591,7 @@ Learning Manager は、Learning Manager がサポートするリンク／URL を
 
 CSV フィールドと手動で追加されたフィールドの場合、「**報告可能**」としてマーキングされているアクティブフィールドを、ダッシュボードレポート内のフィルターで検索することができます。
 
-詳細については、[***レポートのアクティブなフィールドの制限***](../administrators/feature-summary/add-users-user-groups.md#restrictactivefields)&#x200B;を参照してくだ&#x200B;***い。***
+詳細については、[***レポートのアクティブなフィールドの制限***](../administrators/feature-summary/add-users-user-groups.md#restrictactivefields)&#x200B;を参照してくだ***い。***
 
 ### コンテンツモジュールの説明の表示 {#viewdescriptionofcontentmodule}
 
@@ -3558,7 +3558,7 @@ Fluidic プレーヤーの機能強化は、ビデオにのみ適用できます
 
 ### 機能強化 {#enhancement}
 
-この更新の一部として、Learning Managerではアプリケーションでユーザーを更新するためのエンドポイント<!-- [PATCH/users/{id}](<https://learningmanager.adobe.com/docs/Learning>Managerapi/v1/#!/user/patch_users_id) -->を提供しています。 この API エンドポイントには管理者の役割でアクセスできます。 こ&#x200B;**&#x200B;**&#x200B;エンドポイントを使用して、Learning Managerユーザーの次の情報を更新できます。
+この更新の一部として、Learning Managerではアプリケーションでユーザーを更新するためのエンドポイント<!-- [PATCH/users/{id}](<https://learningmanager.adobe.com/docs/Learning>Managerapi/v1/#!/user/patch_users_id) -->を提供しています。 この API エンドポイントには管理者の役割でアクセスできます。 こ****エンドポイントを使用して、Learning Managerユーザーの次の情報を更新できます。
 
 * 名前
 * 電子メール
@@ -4068,7 +4068,7 @@ FTP で CSV を自動的にアップロードする機能では、CSV のアッ�
 
 **電子メールテンプレート**
 
-* 社外グループという意味で使用されていた&#x200B;**パートナー**&#x200B;という用語が、**&#x200B;**&#x200B;**&#x200B;**&#x200B;電子メールテンプレートの本文とタイトルから削除されました。 社外グループは必ずしもパートナーと呼ばれるわけではありません。\
+* 社外グループという意味で使用されていた&#x200B;**パートナー**&#x200B;という用語が、********&#x200B;電子メールテンプレートの本文とタイトルから削除されました。 社外グループは必ずしもパートナーと呼ばれるわけではありません。\
   **注意：**&#x200B;既定のテンプレートが既に変更されている場合、この更新されたテンプレートは表示されません。 更新されたテンプレートを表示するには、**テンプレートプレビュー**&#x200B;ダイアログで&#x200B;**[元に戻す]**&#x200B;をクリックします。
 
 * 「**プロファイルが作成されました (セルフ登録)**」および「**プロファイルが作成されました (社外 / パートナー)**」の各電子メールテンプレートが編集されるたび、管理者が受信する電子メール内の URL がクリックできなくなる。 この問題は修正されました。
