@@ -3,9 +3,9 @@ description: AIアシスタントが学習者のトレーニングに安全に�
 jcr-language: en_us
 title: Adobe Learning Manager MCPサーバーの設定
 exl-id: b5d2c08e-a11e-4f55-9ba5-a652a9575678
-source-git-commit: 7e1fc94ef04248d9fe863ceedd7c9b2b4d9e5e97
+source-git-commit: a4a64151456fda9f995ce148b0c9142ea06b6736
 workflow-type: tm+mt
-source-wordcount: '2173'
+source-wordcount: '2193'
 ht-degree: 1%
 ---
 
@@ -62,6 +62,11 @@ MCPサーバーには常に学習者スコープが含まれているため、�
 リダイレクトドメインをすべて指定すれば、1台のMCPサーバーで複数のAIアシスタントを処理できます。 1つのアシスタントのアクセス権を他のアシスタントに影響を与えずに取り消すには、それぞれに個別のMCPサーバを作成します。 すべてのサーバが同じMCPサーバURLを使用します。
 
 必要なのはMCPサーバーのURLだけです。 クラウドとChatGPTは、Learning ManagerのOAuthエンドポイントを自動的に検出します。 手動セットアップの場合は、Learning Manager MCPサーバーの[OAuthエンドポイント](#oauth-endpoints-reference)を表示します。
+
+>[!AVAILABILITY]
+>
+>サポートされているAIクライアント： Adobe Learning Manager MCPサーバーは現在、ChatGPTおよびClaudeをサポートしています。 Microsoft 365 Copilotはサポートされていません。
+
 
 ## MCPクライアントを接続する
 
@@ -228,7 +233,7 @@ answer_learning_content_questionから開始した会話は、ALM学習アシス
 | 認証URL | [https://\[alm-host\]/oauth/o/authorize](https://[alm-host]/oauth/o/authorize) |
 | トークン URL | [https://\[alm-host\]/oauth/token](https://[alm-host]/oauth/token) |
 | URLを更新 | [https://\[alm-host\]/oauth/token/refresh](https://[alm-host]/oauth/token/refresh) |
-| 認証サーバーベース | &lbrack;https://\[alm-host](https://[alm-host)\] |
+| 認証サーバーベース | [https://\[alm-host\]](https://[alm-host]) |
 | リソース | [https://\[alm-host\]/v1/mcp](https://[alm-host]/v1/mcp) |
 | 範囲 | 学習者:write |
 
